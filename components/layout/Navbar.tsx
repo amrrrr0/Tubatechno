@@ -163,9 +163,6 @@ const Navbar: React.FC = () => {
               <Link href="/news" onClick={handleNavClick} className="hover:text-white transition-colors">
                 Journal &amp; Insight
               </Link>
-              <Link href="/admin/login" onClick={handleNavClick} className="hover:text-white transition-colors">
-                Admin Portal
-              </Link>
             </div>
             <div className="flex items-end sm:justify-end gap-4 text-white/75">
               <a

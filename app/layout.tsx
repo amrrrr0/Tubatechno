@@ -2,7 +2,6 @@ import "@/styles/globals.css";
 import type { Metadata } from "next";
 import { Plus_Jakarta_Sans } from "next/font/google";
 import ScrollToTop from "@/components/ScrollToTop";
-import AdminFloatingBar from "@/components/AdminFloatingBar";
 
 const plusJakartaSans = Plus_Jakarta_Sans({
   subsets: ["latin"],
@@ -35,7 +34,6 @@ const RootLayout = ({ children }: { children: React.ReactNode; }) => {
       </head>
       <body className="font-sans bg-[#0a0a0a] text-[#e7e4de] antialiased selection:bg-[#00b4d8] selection:text-white overflow-x-hidden">
         <ScrollToTop />
-        <AdminFloatingBar />
         {children}
       </body>
     </html>

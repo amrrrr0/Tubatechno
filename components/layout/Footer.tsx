@@ -101,9 +101,6 @@ const Footer: React.FC = () => {
               >
                 Contact Us
               </a>
-              <Link href="/admin/login" className="hover:text-white transition-colors">
-                Admin Login
-              </Link>
             </div>
 
             <div className="flex flex-col justify-between gap-4">

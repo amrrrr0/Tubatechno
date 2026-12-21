@@ -129,14 +129,6 @@ function SuccessContent() {
           >
             Kembali ke Beranda
           </Link>
-          {order && (
-            <button
-              onClick={() => router.push(`/admin/dashboard`)}
-              className="w-full py-3 bg-slate-50 hover:bg-slate-100 border border-slate-200 text-slate-700 font-bold rounded-xl text-xs transition-all text-center"
-            >
-              Ke Dashboard Admin
-            </button>
-          )}
         </div>
       </div>
     </div>

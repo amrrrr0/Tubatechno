@@ -1,9 +1,7 @@
 "use client";
 
-import React, { useState, useEffect } from "react";
-import { getApiUrl } from "@/utils/api";
+import React, { useState } from "react";
 import { staticPricingPackages } from "@/constants/staticData";
-import PricingForm from "../forms/PricingForm";
 
 const calculateDiscount = (original: string, current: string) => {
   const origNum = parseInt(String(original).replace(/\D/g, ""), 10);
@@ -55,49 +53,7 @@ const hostingTiers = [
 
 const Pricing: React.FC = () => {
   const [billingMode, setBillingMode] = useState<"monthly" | "annual" | "lifetime">("monthly");
-  const [packages, setPackages] = useState<any[]>(staticPricingPackages);
-  const [isAdmin, setIsAdmin] = useState(false);
-  const [formOpen, setFormOpen] = useState(false);
-  const [editData, setEditData] = useState<any>(null);
-  const [loading, setLoading] = useState(false);
-  const [refreshTrigger, setRefreshTrigger] = useState(0);
-
-  useEffect(() => {
-    setIsAdmin(localStorage.getItem("isAdmin") === "true");
-    const handleSync = () => setIsAdmin(localStorage.getItem("isAdmin") === "true");
-    window.addEventListener("admin-state-changed", handleSync);
-    return () => window.removeEventListener("admin-state-changed", handleSync);
-  }, []);
-
-  useEffect(() => {
-    setPackages(staticPricingPackages);
-    setLoading(false);
-  }, [refreshTrigger]);
-
-  const handleDelete = async (id: number) => {
-    if (!confirm("Hapus paket harga ini?")) return;
-    try {
-      const res = await fetch(getApiUrl(`/api/pricing/${id}`), { method: "DELETE" });
-      const data = await res.json();
-      if (data.success) {
-        setRefreshTrigger((prev) => prev + 1);
-      } else {
-        alert(data.message || "Gagal menghapus paket.");
-      }
-    } catch {
-      alert("Terjadi kesalahan koneksi.");
-    }
-  };
-
-  const handleEdit = (pkg: any) => {
-    setEditData(pkg);
-    setFormOpen(true);
-  };
-
-  const handleAddNew = () => {
-    setEditData(null);
-    setFormOpen(true);
-  };
+  const packages = staticPricingPackages;
 
   const filteredPackages = packages.filter((p) => p.billing_type === billingMode);
 
@@ -185,16 +141,6 @@ const Pricing: React.FC = () => {
                 Pilih model pembayaran.
               </h2>
             </div>
-
-            {isAdmin && (
-              <button
-                type="button"
-                onClick={handleAddNew}
-                className="self-start md:self-auto px-5 py-2.5 border border-[#141414] text-[12px] uppercase tracking-[0.18em] font-medium hover:bg-[#141414] hover:text-white transition-colors cursor-pointer"
-              >
-                + Tambah Paket
-              </button>
-            )}
           </div>
 
           {/* Minimalist Fleava Underline Switcher */}
@@ -226,29 +172,14 @@ const Pricing: React.FC = () => {
           </p>
 
           {/* Editorial Hairline Pricing Columns (Zero Rounded SaaS Cards) */}
-          {loading ? (
-            <div className="py-16 text-[13px] uppercase tracking-[0.2em] text-[#141414]/50">
-              Loading plans...
-            </div>
-          ) : filteredPackages.length === 0 ? (
+          {filteredPackages.length === 0 ? (
             <div className="py-16 border-t border-b border-[#141414]/15 text-[15px] text-[#141414]/60 font-light">
               Belum ada paket untuk kategori ini. Hubungi tim kami untuk penawaran khusus.
             </div>
           ) : (
             <div className="grid grid-cols-1 lg:grid-cols-3 border-t border-[#141414]/15">
               {filteredPackages.map((pkg, idx) => {
-                const features: string[] = Array.isArray(pkg.features)
-                  ? pkg.features
-                  : typeof pkg.features === "string"
-                  ? (() => {
-                      try {
-                        const parsed = JSON.parse(pkg.features);
-                        return Array.isArray(parsed) ? parsed : [];
-                      } catch {
-                        return pkg.features.split("\n").filter(Boolean);
-                      }
-                    })()
-                  : [];
+                const features: string[] = Array.isArray(pkg.features) ? pkg.features : [];
 
                 const discount = pkg.original_price
                   ? calculateDiscount(String(pkg.original_price), String(pkg.price))
@@ -341,25 +272,6 @@ const Pricing: React.FC = () => {
                           <span className="group-hover:translate-x-0.5 transition-transform">→</span>
                         </span>
                       </a>
-
-                      {isAdmin && pkg.id && (
-                        <div className="flex items-center gap-3 text-[11px] uppercase tracking-[0.14em]">
-                          <button
-                            type="button"
-                            onClick={() => handleEdit(pkg)}
-                            className="text-[#0077b6] hover:underline cursor-pointer"
-                          >
-                            Edit
-                          </button>
-                          <button
-                            type="button"
-                            onClick={() => handleDelete(pkg.id)}
-                            className="text-rose-600 hover:underline cursor-pointer"
-                          >
-                            Hapus
-                          </button>
-                        </div>
-                      )}
                     </div>
                   </div>
                 );
@@ -410,16 +322,6 @@ const Pricing: React.FC = () => {
           </div>
         </div>
       </section>
-
-      <PricingForm
-        isOpen={formOpen}
-        onClose={() => {
-          setFormOpen(false);
-          setEditData(null);
-        }}
-        onSave={() => setRefreshTrigger((prev) => prev + 1)}
-        editData={editData}
-      />
     </div>
   );
 };
