@@ -18,28 +18,9 @@ interface NewsItem {
 }
 
 const FleavaJournal: React.FC = () => {
-  const [items, setItems] = useState<NewsItem[]>(staticNews.slice(0, 3));
+  const [items] = useState<NewsItem[]>(staticNews.slice(0, 6));
   const [hoveredIdx, setHoveredIdx] = useState<number | null>(null);
   const [cursorPos, setCursorPos] = useState({ x: 0, y: 0 });
-
-  useEffect(() => {
-    let mounted = true;
-    const load = async () => {
-      try {
-        const res = await fetch(getApiUrl("/api/news?status=published"));
-        const data = await res.json();
-        if (mounted && data.success && Array.isArray(data.data) && data.data.length > 0) {
-          setItems(data.data.slice(0, 3));
-        }
-      } catch {
-        // fallback to staticNews
-      }
-    };
-    load();
-    return () => {
-      mounted = false;
-    };
-  }, []);
 
   const handleMouseMove = (e: React.MouseEvent) => {
     setCursorPos({ x: e.clientX, y: e.clientY });

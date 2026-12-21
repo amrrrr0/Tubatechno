@@ -79,14 +79,14 @@ const Footer: React.FC = () => {
             <div className="flex flex-col gap-2 text-white/75">
               <Link href="/" className="hover:text-white transition-colors">Home</Link>
               <Link href="/#works" className="hover:text-white transition-colors">
-                Works <sup className="text-[10px] text-[#00b4d8] ml-0.5">04</sup>
+                Works <sup className="text-[10px] text-[#00b4d8] ml-0.5">06</sup>
               </Link>
               <Link href="/#expertise" className="hover:text-white transition-colors">
                 Expertise <sup className="text-[10px] text-[#00b4d8] ml-0.5">06</sup>
               </Link>
               <Link href="/pricing" className="hover:text-white transition-colors">Pricing</Link>
               <Link href="/news" className="hover:text-white transition-colors">
-                Journal <sup className="text-[10px] text-[#00b4d8] ml-0.5">03</sup>
+                Journal <sup className="text-[10px] text-[#00b4d8] ml-0.5">06</sup>
               </Link>
             </div>
 

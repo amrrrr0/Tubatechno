@@ -70,23 +70,8 @@ const Pricing: React.FC = () => {
   }, []);
 
   useEffect(() => {
-    const fetchPackages = async () => {
-      setLoading(true);
-      try {
-        const res = await fetch(getApiUrl("/api/pricing"));
-        const data = await res.json();
-        if (data.success && Array.isArray(data.data) && data.data.length > 0) {
-          setPackages(data.data);
-        } else {
-          setPackages(staticPricingPackages);
-        }
-      } catch {
-        setPackages(staticPricingPackages);
-      } finally {
-        setLoading(false);
-      }
-    };
-    fetchPackages();
+    setPackages(staticPricingPackages);
+    setLoading(false);
   }, [refreshTrigger]);
 
   const handleDelete = async (id: number) => {

@@ -13,17 +13,7 @@ export const metadata: Metadata = {
 };
 
 async function getPublishedNews() {
-  try {
-    const res = await fetch(getApiUrl("/api/news?status=published"), {
-      next: { revalidate: 60 },
-    });
-    const data = await res.json();
-    return data.success && Array.isArray(data.data) && data.data.length > 0
-      ? data.data
-      : staticNews;
-  } catch {
-    return staticNews;
-  }
+  return staticNews;
 }
 
 export default async function NewsPage() {

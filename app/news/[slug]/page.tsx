@@ -8,15 +8,6 @@ import ViewCounter from "./ViewCounter";
 import type { Metadata } from "next";
 
 export async function generateStaticParams() {
-  try {
-    const res = await fetch(getApiUrl("/api/news?status=published"));
-    const data = await res.json();
-    if (data.success && Array.isArray(data.data) && data.data.length > 0) {
-      return data.data.map((item: any) => ({ slug: item.slug }));
-    }
-  } catch {
-    // Backend unreachable during build
-  }
   return staticNews.map((item) => ({ slug: item.slug }));
 }
 
@@ -35,6 +26,7 @@ interface NewsItem {
   published_at: string | null;
   created_at: string;
   updated_at?: string;
+  project_url?: string;
 }
 
 interface PageProps {
@@ -42,6 +34,8 @@ interface PageProps {
 }
 
 async function getNewsBySlug(slug: string): Promise<NewsItem | null> {
+  const fallback = staticNews.find((n) => n.slug === slug);
+  if (fallback) return fallback as NewsItem;
   try {
     const res = await fetch(getApiUrl(`/api/news/${slug}`), {
       next: { revalidate: 60 }
@@ -51,22 +45,10 @@ async function getNewsBySlug(slug: string): Promise<NewsItem | null> {
   } catch (err) {
     console.error("Gagal mengambil detail berita di server:", err);
   }
-  const fallback = staticNews.find((n) => n.slug === slug);
-  return (fallback as NewsItem) || null;
+  return null;
 }
 
 async function getOtherPublishedNews(excludeId: number): Promise<NewsItem[]> {
-  try {
-    const res = await fetch(getApiUrl("/api/news?status=published"), {
-      next: { revalidate: 60 }
-    });
-    const data = await res.json();
-    if (data.success && Array.isArray(data.data) && data.data.length > 0) {
-      return data.data.filter((item: NewsItem) => item.id !== excludeId);
-    }
-  } catch (err) {
-    console.error("Gagal mengambil berita lain di server:", err);
-  }
   return staticNews.filter((item) => item.id !== excludeId) as NewsItem[];
 }
 
@@ -256,6 +238,32 @@ export default async function ArticleDetailPage({ params }: PageProps) {
           </div>
 
           <div className="max-w-[760px] mx-auto">
+            {news.project_url && (
+              <div className="mb-10 pb-8 border-b border-[#141414]/15 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+                <div>
+                  <span className="text-[10.5px] uppercase tracking-[0.22em] text-[#141414]/50 block mb-1">
+                    / Live Project
+                  </span>
+                  <span className="text-[15px] font-medium text-[#141414]">
+                    {news.project_url.replace(/^https?:\/\//, "").replace(/\/$/, "")}
+                  </span>
+                </div>
+                <a
+                  href={news.project_url}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="inline-flex items-center gap-3 text-[13px] font-medium text-[#141414] group w-fit"
+                >
+                  <span className="border-b border-[#141414]/35 group-hover:border-[#0077b6] pb-0.5 transition-colors">
+                    Kunjungi Website
+                  </span>
+                  <span className="w-10 h-10 rounded-full border border-[#141414]/30 group-hover:bg-[#141414] group-hover:text-white flex items-center justify-center transition-all duration-300">
+                    ↗
+                  </span>
+                </a>
+              </div>
+            )}
+
             <p className="text-[16.5px] sm:text-[18.5px] leading-[1.85] text-[#141414]/82 font-light whitespace-pre-line">
               {news.content}
             </p>

@@ -8,8 +8,8 @@ import { logo } from "@/public/assets";
 
 const primaryMenu = [
   { label: "Home", href: "/", count: "" },
-  { label: "Works", href: "/#works", count: "04" },
-  { label: "Journal", href: "/news", count: "03" },
+  { label: "Works", href: "/#works", count: "06" },
+  { label: "Journal", href: "/news", count: "06" },
   { label: "Expertise", href: "/#expertise", count: "06" },
   { label: "Pricing", href: "/pricing", count: "" },
 ];

@@ -22,6 +22,7 @@ interface NewsItem {
   views: number;
   published_at: string | null;
   created_at: string;
+  project_url?: string;
 }
 
 const NewsCard: React.FC<{ item: NewsItem; onClick: () => void; onEdit?: () => void; onDelete?: () => void; delay: number; isAdmin: boolean }> = ({
@@ -513,6 +514,18 @@ const News: React.FC<NewsProps> = ({ isDashboard = false, initialNews }) => {
                       <p className="mt-4 text-[14.5px] leading-[1.72] text-[#141414]/65 font-light line-clamp-2 max-w-2xl">
                         {excerpt}
                       </p>
+
+                      {item.project_url && (
+                        <a
+                          href={item.project_url}
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          className="inline-flex items-center gap-2 mt-4 text-[12px] uppercase tracking-[0.16em] text-[#0077b6] border-b border-[#0077b6]/40 hover:border-[#0077b6] pb-0.5 transition-colors"
+                        >
+                          <span>{item.project_url.replace(/^https?:\/\//, "").replace(/\/$/, "")}</span>
+                          <span>↗</span>
+                        </a>
+                      )}
                     </div>
 
                     <div className="lg:col-span-3 flex lg:flex-col items-center lg:items-end justify-between gap-4 pt-1">
