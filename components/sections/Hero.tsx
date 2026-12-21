@@ -105,7 +105,7 @@ const Hero: React.FC = () => {
   return (
     <section
       id="home"
-      className="relative w-full h-[100svh] min-h-[640px] overflow-hidden bg-[#0a0a0a] text-[#e7e4de] font-jakarta"
+      className="relative w-full min-h-[540px] h-[100svh] sm:min-h-[640px] overflow-hidden bg-[#0a0a0a] text-[#e7e4de] font-jakarta"
     >
       {/* Background Slides (Smooth Crossfade + Subtle Zoom like Fleava) */}
       {slides.map((slide, idx) => {
@@ -149,14 +149,14 @@ const Hero: React.FC = () => {
       <div className="absolute inset-0 bg-gradient-to-r from-[#0a0a0a]/65 via-transparent to-transparent pointer-events-none" />
 
       {/* Foreground Slide Content */}
-      <div className="relative z-10 w-full h-full px-6 sm:px-10 lg:px-16 pt-28 pb-9 flex flex-col justify-between">
+      <div className="relative z-10 w-full h-full px-5 sm:px-10 lg:px-16 pt-20 sm:pt-28 pb-7 sm:pb-9 flex flex-col justify-between">
         {/* Top spacer for balanced vertical placement */}
         <div />
 
         {/* Main Caption (Exact Fleava Editorial Hierarchy) */}
-        <div className="max-w-4xl my-auto">
+        <div className="max-w-4xl my-auto pr-2">
           <div
-            className="text-[12px] sm:text-[13px] font-normal tracking-[0.18em] uppercase mb-5 transition-colors duration-700"
+            className="text-[11px] sm:text-[13px] font-normal tracking-[0.18em] uppercase mb-3.5 sm:mb-5 transition-colors duration-700"
             style={{ color: active.accent }}
           >
             {active.num}
@@ -168,14 +168,14 @@ const Hero: React.FC = () => {
             className="block group"
           >
             <p
-              className="text-[12px] sm:text-[13px] uppercase tracking-[0.22em] mb-4 opacity-75 transition-opacity duration-300 group-hover:opacity-100"
+              className="text-[11px] sm:text-[13px] uppercase tracking-[0.2em] sm:tracking-[0.22em] mb-3 sm:mb-4 opacity-75 transition-opacity duration-300 group-hover:opacity-100"
               style={{ color: active.accent }}
             >
               {active.eyebrow}
             </p>
             <h1
               key={current}
-              className="text-[clamp(2.4rem,5.8vw,5.15rem)] font-light tracking-[-0.035em] leading-[1.06] text-white transition-all duration-700 animate-[fleavaFadeUp_0.8s_cubic-bezier(0.22,1,0.36,1)]"
+              className="text-[clamp(1.9rem,6vw,5.15rem)] font-light tracking-[-0.035em] leading-[1.08] sm:leading-[1.06] text-white transition-all duration-700 animate-[fleavaFadeUp_0.8s_cubic-bezier(0.22,1,0.36,1)] break-words"
             >
               {active.titleLines.map((line, i) => (
                 <span key={i} className="block">
@@ -186,15 +186,15 @@ const Hero: React.FC = () => {
           </Link>
 
           {active.caption && (
-            <p className="mt-6 text-[13.5px] sm:text-[15px] text-white/55 font-light max-w-md tracking-[0.01em]">
+            <p className="mt-4 sm:mt-6 text-[13px] sm:text-[15px] text-white/55 font-light max-w-md tracking-[0.01em] leading-relaxed">
               {active.caption}
             </p>
           )}
         </div>
 
         {/* Bottom Controls: Prev / Next + Scroll Down (Exact Fleava Footer Strip) */}
-        <div className="w-full flex items-end justify-between gap-6">
-          <div className="flex items-center gap-4 text-[12px] uppercase tracking-[0.2em] font-medium text-white/80">
+        <div className="w-full flex items-end justify-between gap-4">
+          <div className="flex items-center gap-3 sm:gap-4 text-[11px] sm:text-[12px] uppercase tracking-[0.18em] sm:tracking-[0.2em] font-medium text-white/80">
             <button
               type="button"
               onClick={prev}
@@ -222,7 +222,7 @@ const Hero: React.FC = () => {
 
           <a
             href="#intro"
-            className="text-[11px] uppercase tracking-[0.22em] text-white/60 hover:text-white transition-colors flex items-center gap-2 py-2"
+            className="text-[10.5px] sm:text-[11px] uppercase tracking-[0.18em] sm:tracking-[0.22em] text-white/60 hover:text-white transition-colors flex items-center gap-1.5 sm:gap-2 py-2 whitespace-nowrap"
           >
             <span>Scroll Down</span>
             <span className="inline-block animate-bounce">↓</span>

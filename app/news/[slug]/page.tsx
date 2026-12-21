@@ -201,7 +201,7 @@ export default async function ArticleDetailPage({ params }: PageProps) {
       <Navbar />
 
       {/* Dark Fleava Article Hero */}
-      <section className="w-full bg-[#0a0a0a] pt-36 sm:pt-44 pb-16 sm:pb-20 px-6 sm:px-10 lg:px-16 border-b border-white/10">
+      <section className="w-full bg-[#0a0a0a] pt-28 sm:pt-40 lg:pt-44 pb-12 sm:pb-20 px-5 sm:px-10 lg:px-16 border-b border-white/10">
         <div className="max-w-[1160px] mx-auto">
           <div className="flex flex-wrap items-center gap-4 text-[11px] sm:text-[12px] uppercase tracking-[0.22em] text-white/50 mb-8">
             <a href="/news" className="text-[#00b4d8] hover:text-white transition-colors">
@@ -213,7 +213,7 @@ export default async function ArticleDetailPage({ params }: PageProps) {
             <span>{readingTime} min read</span>
           </div>
 
-          <h1 className="text-[clamp(2rem,5vw,4.2rem)] font-light tracking-[-0.035em] leading-[1.08] text-white max-w-4xl">
+          <h1 className="text-[clamp(1.75rem,5vw,4.2rem)] font-light tracking-[-0.035em] leading-[1.12] sm:leading-[1.08] text-white max-w-4xl break-words">
             {news.title}
           </h1>
 
@@ -226,7 +226,7 @@ export default async function ArticleDetailPage({ params }: PageProps) {
       </section>
 
       {/* Cream Fleava Editorial Body */}
-      <article className="w-full bg-[#f4f1ec] text-[#141414] px-6 sm:px-10 lg:px-16 py-16 sm:py-24">
+      <article className="w-full bg-[#f4f1ec] text-[#141414] px-5 sm:px-10 lg:px-16 py-12 sm:py-24">
         <div className="max-w-[1160px] mx-auto">
           <div className="w-full aspect-[16/9] max-h-[560px] overflow-hidden bg-[#e2dfd8] mb-14 sm:mb-20">
             {/* eslint-disable-next-line @next/next/no-img-element */}
@@ -281,7 +281,7 @@ export default async function ArticleDetailPage({ params }: PageProps) {
 
       {/* More Stories Strip */}
       {otherNewsList.length > 0 && (
-        <section className="w-full bg-[#e9e8e4] text-[#141414] px-6 sm:px-10 lg:px-16 py-20 sm:py-28">
+        <section className="w-full bg-[#e9e8e4] text-[#141414] px-5 sm:px-10 lg:px-16 py-16 sm:py-28">
           <div className="max-w-[1160px] mx-auto">
             <p className="text-[11px] sm:text-[12px] uppercase tracking-[0.24em] text-[#141414]/55 mb-10">
               / More Stories

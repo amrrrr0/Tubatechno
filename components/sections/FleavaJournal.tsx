@@ -30,10 +30,10 @@ const FleavaJournal: React.FC = () => {
     <section
       id="journal"
       onMouseMove={handleMouseMove}
-      className="relative w-full bg-[#111111] text-[#e7e4de] font-jakarta px-6 sm:px-10 lg:px-16 py-28 sm:py-36 overflow-hidden border-t border-white/10"
+      className="relative w-full bg-[#111111] text-[#e7e4de] font-jakarta px-5 sm:px-10 lg:px-16 py-20 sm:py-32 lg:py-36 overflow-hidden border-t border-white/10"
     >
       <div className="max-w-[1320px] mx-auto">
-        <p className="text-[11px] sm:text-[12px] uppercase tracking-[0.24em] text-white/50 mb-12 sm:mb-16">
+        <p className="text-[11px] sm:text-[12px] uppercase tracking-[0.24em] text-white/50 mb-8 sm:mb-16">
           / Featured Stories
         </p>
 
@@ -57,18 +57,18 @@ const FleavaJournal: React.FC = () => {
                 <Link
                   href={`/news/${item.slug}`}
                   data-cursor="Read"
-                  className="group py-9 sm:py-12 grid grid-cols-1 lg:grid-cols-12 gap-5 lg:gap-10 items-start transition-opacity duration-300"
+                  className="group py-7 sm:py-11 grid grid-cols-1 lg:grid-cols-12 gap-4 sm:gap-5 lg:gap-10 items-start transition-opacity duration-300"
                   style={{
                     opacity: hoveredIdx !== null && hoveredIdx !== idx ? 0.35 : 1,
                   }}
                 >
                   <div className="lg:col-span-7">
-                    <h4 className="text-[clamp(1.45rem,2.6vw,2.25rem)] font-light tracking-[-0.025em] leading-[1.2] text-[#e7e4de] group-hover:text-white group-hover:translate-x-1.5 transition-all duration-300">
+                    <h4 className="text-[clamp(1.25rem,2.6vw,2.25rem)] font-light tracking-[-0.025em] leading-[1.22] sm:leading-[1.2] text-[#e7e4de] group-hover:text-white group-hover:translate-x-1.5 transition-all duration-300 break-words">
                       {item.title}
                     </h4>
                   </div>
-                  <div className="lg:col-span-5 flex flex-col justify-between gap-4">
-                    <p className="text-[14.5px] leading-[1.7] text-white/55 font-light line-clamp-3">
+                  <div className="lg:col-span-5 flex flex-col justify-between gap-3 sm:gap-4">
+                    <p className="text-[14px] sm:text-[14.5px] leading-[1.7] text-white/55 font-light line-clamp-3">
                       {excerpt}
                     </p>
                     <span className="text-[11px] uppercase tracking-[0.2em] text-[#00b4d8]">

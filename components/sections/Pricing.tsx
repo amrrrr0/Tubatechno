@@ -126,7 +126,7 @@ const Pricing: React.FC = () => {
       {/* ============================================================ */}
       {/* 1. ENGAGEMENT MODELS — Warm Cream Fleava Editorial Rows      */}
       {/* ============================================================ */}
-      <section className="w-full bg-[#f4f1ec] text-[#141414] px-6 sm:px-10 lg:px-16 py-24 sm:py-32">
+      <section className="w-full bg-[#f4f1ec] text-[#141414] px-5 sm:px-10 lg:px-16 py-16 sm:py-28 lg:py-32">
         <div className="max-w-[1320px] mx-auto">
           <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-8 mb-14 sm:mb-20">
             <div>
@@ -174,7 +174,7 @@ const Pricing: React.FC = () => {
       {/* ============================================================ */}
       {/* 2. INVESTMENT PLANS — Light-Grey Fleava Hairline Columns     */}
       {/* ============================================================ */}
-      <section id="plans" className="w-full bg-[#e9e8e4] text-[#141414] px-6 sm:px-10 lg:px-16 py-24 sm:py-32">
+      <section id="plans" className="w-full bg-[#e9e8e4] text-[#141414] px-5 sm:px-10 lg:px-16 py-16 sm:py-28 lg:py-32">
         <div className="max-w-[1320px] mx-auto">
           <div className="flex flex-col md:flex-row md:items-end justify-between gap-8 mb-12 sm:mb-16">
             <div>
@@ -198,7 +198,7 @@ const Pricing: React.FC = () => {
           </div>
 
           {/* Minimalist Fleava Underline Switcher */}
-          <div className="flex flex-wrap items-center gap-6 sm:gap-10 border-b border-[#141414]/15 mb-6">
+          <div className="flex flex-wrap items-center gap-x-5 gap-y-2 sm:gap-10 border-b border-[#141414]/15 mb-6">
             {modeTabs.map((tab) => {
               const active = billingMode === tab.key;
               return (
@@ -372,7 +372,7 @@ const Pricing: React.FC = () => {
       {/* ============================================================ */}
       {/* 3. CLOUD HOSTING — Dark Charcoal Fleava Editorial Strip      */}
       {/* ============================================================ */}
-      <section className="w-full bg-[#111111] text-[#e7e4de] px-6 sm:px-10 lg:px-16 py-24 sm:py-32 border-t border-white/10">
+      <section className="w-full bg-[#111111] text-[#e7e4de] px-5 sm:px-10 lg:px-16 py-16 sm:py-28 lg:py-32 border-t border-white/10">
         <div className="max-w-[1320px] mx-auto">
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 items-start">
             <div className="lg:col-span-5">

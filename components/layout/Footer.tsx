@@ -17,10 +17,10 @@ const Footer: React.FC = () => {
         <FleavaHeroCanvas variant="footer" />
       </div>
 
-      <div className="relative z-10 w-full px-6 sm:px-10 lg:px-16 pt-28 sm:pt-36 pb-12 flex flex-col justify-between min-h-[78vh]">
+      <div className="relative z-10 w-full px-5 sm:px-10 lg:px-16 pt-20 sm:pt-32 lg:pt-36 pb-10 sm:pb-12 flex flex-col justify-between min-h-[68vh] sm:min-h-[78vh]">
         {/* Monumental Let's Talk CTA */}
-        <div className="my-auto py-12">
-          <p className="text-[11px] uppercase tracking-[0.26em] text-white/50 mb-5">
+        <div className="my-auto py-8 sm:py-12">
+          <p className="text-[11px] uppercase tracking-[0.24em] text-white/50 mb-4 sm:mb-5">
             / Ready to collaborate?
           </p>
           <a
@@ -28,7 +28,7 @@ const Footer: React.FC = () => {
             target="_blank"
             rel="noopener noreferrer"
             data-cursor="Talk"
-            className="inline-block text-[clamp(3.6rem,11vw,9.5rem)] font-light tracking-[-0.04em] leading-[0.95] text-[#e7e4de] hover:text-white transition-all duration-500 group"
+            className="inline-block text-[clamp(2.9rem,12vw,9.5rem)] font-light tracking-[-0.04em] leading-[0.95] text-[#e7e4de] hover:text-white transition-all duration-500 group"
           >
             Let&apos;s Talk<span className="text-[#00b4d8] group-hover:translate-x-2 inline-block transition-transform duration-300">.</span>
           </a>

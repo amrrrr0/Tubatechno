@@ -38,7 +38,7 @@ const Navbar: React.FC = () => {
         href="/"
         onClick={handleNavClick}
         data-cursor=""
-        className="fixed top-0 left-6 sm:left-10 lg:left-16 h-[72px] sm:h-[88px] z-[1001] flex items-center group select-none"
+        className="fixed top-0 left-4 sm:left-10 lg:left-16 h-[64px] sm:h-[88px] z-[1001] flex items-center group select-none"
       >
         <Image
           src={logo}
@@ -46,7 +46,7 @@ const Navbar: React.FC = () => {
           width={36}
           height={36}
           priority
-          className="w-8 h-8 sm:w-9 sm:h-9 object-contain transition-transform duration-300 group-hover:scale-105"
+          className="w-7 h-7 sm:w-9 sm:h-9 object-contain transition-transform duration-300 group-hover:scale-105"
         />
       </Link>
 
@@ -55,9 +55,9 @@ const Navbar: React.FC = () => {
         href="/"
         onClick={handleNavClick}
         data-cursor=""
-        className="fixed top-0 left-[68px] sm:left-[88px] lg:left-[112px] h-[72px] sm:h-[88px] z-[1001] flex items-center text-white mix-blend-difference select-none font-jakarta"
+        className="fixed top-0 left-[52px] sm:left-[88px] lg:left-[112px] h-[64px] sm:h-[88px] z-[1001] flex items-center text-white mix-blend-difference select-none font-jakarta max-w-[52vw]"
       >
-        <span className="font-semibold tracking-[-0.02em] text-[18px] sm:text-[19px]">
+        <span className="font-semibold tracking-[-0.02em] text-[15px] sm:text-[19px] truncate">
           TubaTechno
         </span>
       </Link>
@@ -67,21 +67,21 @@ const Navbar: React.FC = () => {
         type="button"
         onClick={() => setOpen((v) => !v)}
         aria-label={open ? "Tutup Menu" : "Buka Menu"}
-        className="fixed top-0 right-6 sm:right-10 lg:right-16 h-[72px] sm:h-[88px] z-[1001] flex items-center gap-3.5 text-white cursor-pointer group select-none mix-blend-difference font-jakarta"
+        className="fixed top-0 right-4 sm:right-10 lg:right-16 h-[64px] sm:h-[88px] z-[1001] flex items-center gap-2.5 sm:gap-3.5 text-white cursor-pointer group select-none mix-blend-difference font-jakarta"
       >
-        <div className="flex flex-col items-end justify-center gap-[6px] w-7">
+        <div className="flex flex-col items-end justify-center gap-[5px] sm:gap-[6px] w-6 sm:w-7">
           <span
             className={`block h-[1.5px] bg-white transition-all duration-300 origin-center ${
-              open ? "w-6 rotate-45 translate-y-[3.75px]" : "w-7 group-hover:w-5"
+              open ? "w-5 sm:w-6 rotate-45 translate-y-[3.25px] sm:translate-y-[3.75px]" : "w-6 sm:w-7 group-hover:w-5"
             }`}
           />
           <span
             className={`block h-[1.5px] bg-white transition-all duration-300 origin-center ${
-              open ? "w-6 -rotate-45 -translate-y-[3.75px]" : "w-4 group-hover:w-7"
+              open ? "w-5 sm:w-6 -rotate-45 -translate-y-[3.25px] sm:-translate-y-[3.75px]" : "w-4 group-hover:w-7"
             }`}
           />
         </div>
-        <span className="text-[12px] uppercase tracking-[0.2em] font-medium">
+        <span className="text-[11px] sm:text-[12px] uppercase tracking-[0.18em] sm:tracking-[0.2em] font-medium">
           {open ? "Close" : "Menu"}
         </span>
       </button>
@@ -98,7 +98,7 @@ const Navbar: React.FC = () => {
         <div className="absolute -bottom-40 -right-40 w-[620px] h-[620px] rounded-full bg-[#0077b6]/15 blur-[160px] pointer-events-none" />
         <div className="absolute top-1/4 -left-40 w-[420px] h-[420px] rounded-full bg-[#00b4d8]/10 blur-[140px] pointer-events-none" />
 
-        <div className="relative z-10 w-full h-full px-6 sm:px-10 lg:px-16 pt-28 pb-10 flex flex-col justify-between overflow-y-auto font-jakarta">
+        <div className="relative z-10 w-full h-[100dvh] px-5 sm:px-10 lg:px-16 pt-24 sm:pt-28 pb-8 sm:pb-10 flex flex-col justify-between overflow-y-auto font-jakarta">
           {/* Giant Primary Menu Links */}
           <nav className="my-auto">
             <ol className="flex flex-col gap-1 sm:gap-2 group/menu">

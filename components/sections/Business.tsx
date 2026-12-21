@@ -77,7 +77,7 @@ export const Business: React.FC = () => {
   return (
     <section
       id="expertise"
-      className="relative w-full transition-colors duration-700 ease-out font-jakarta px-6 sm:px-10 lg:px-16 py-28 sm:py-36 overflow-hidden"
+      className="relative w-full transition-colors duration-700 ease-out font-jakarta px-5 sm:px-10 lg:px-16 py-20 sm:py-32 lg:py-36 overflow-hidden"
       style={{
         backgroundColor: active ? active.bg : "#f4f1ec",
         color: active ? active.text : "#141414",
@@ -124,15 +124,15 @@ export const Business: React.FC = () => {
                   opacity: dimmed ? 0.35 : 1,
                 }}
               >
-                <div className="flex items-start gap-2.5 sm:gap-3">
+                <div className="flex items-start gap-2 sm:gap-3 min-w-0">
                   <span
-                    className={`text-[clamp(1.85rem,4.8vw,4.2rem)] font-light tracking-[-0.03em] leading-[1.06] transition-transform duration-300 ${
+                    className={`text-[clamp(1.5rem,4.8vw,4.2rem)] font-light tracking-[-0.03em] leading-[1.1] sm:leading-[1.06] break-words transition-transform duration-300 ${
                       isActive ? "translate-x-2" : ""
                     }`}
                   >
                     {item.title}
                   </span>
-                  <sup className="text-[12px] sm:text-[13px] font-medium tracking-[0.06em] mt-2 sm:mt-3.5 text-[#00b4d8]">
+                  <sup className="text-[11px] sm:text-[13px] font-medium tracking-[0.06em] mt-1.5 sm:mt-3.5 text-[#00b4d8] shrink-0">
                     {item.num}
                   </sup>
                 </div>

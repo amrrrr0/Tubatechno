@@ -468,7 +468,7 @@ const News: React.FC<NewsProps> = ({ isDashboard = false, initialNews }) => {
               return (
                 <li
                   key={item.id}
-                  className="group border-b border-[#141414]/15 py-10 sm:py-12 transition-colors hover:border-[#141414]/40"
+                  className="group border-b border-[#141414]/15 py-8 sm:py-12 transition-colors hover:border-[#141414]/40"
                 >
                   <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 lg:gap-10 items-start">
                     {/* Optional Clean Unrounded Thumbnail */}
@@ -528,7 +528,7 @@ const News: React.FC<NewsProps> = ({ isDashboard = false, initialNews }) => {
                       )}
                     </div>
 
-                    <div className="lg:col-span-3 flex lg:flex-col items-center lg:items-end justify-between gap-4 pt-1">
+                    <div className="lg:col-span-3 flex flex-wrap lg:flex-col items-center lg:items-end justify-between gap-4 pt-1">
                       <button
                         type="button"
                         onClick={() => handleNewsClick(item)}

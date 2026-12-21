@@ -7,14 +7,14 @@ const FleavaIntro: React.FC = () => {
   return (
     <section
       id="intro"
-      className="relative w-full bg-[#f4f1ec] text-[#141414] font-jakarta px-6 sm:px-10 lg:px-16 py-28 sm:py-36 lg:py-44"
+      className="relative w-full bg-[#f4f1ec] text-[#141414] font-jakarta px-5 sm:px-10 lg:px-16 py-20 sm:py-32 lg:py-44"
     >
       <div className="max-w-[1320px] mx-auto">
-        <p className="text-[11px] sm:text-[12px] uppercase tracking-[0.24em] text-[#141414]/55 mb-8">
+        <p className="text-[11px] sm:text-[12px] uppercase tracking-[0.24em] text-[#141414]/55 mb-6 sm:mb-8">
           / Introduction
         </p>
 
-        <h2 className="text-[clamp(2.1rem,5.2vw,4.5rem)] font-light tracking-[-0.035em] leading-[1.1] text-[#141414] max-w-5xl">
+        <h2 className="text-[clamp(1.8rem,5.2vw,4.5rem)] font-light tracking-[-0.035em] leading-[1.12] sm:leading-[1.1] text-[#141414] max-w-5xl">
           Mempercepat Brand Digital —{" "}
           <span className="text-[#0077b6]">Selangkah lebih maju.</span>
         </h2>
