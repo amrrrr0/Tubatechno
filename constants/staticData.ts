@@ -21,7 +21,7 @@ export const staticNews: StaticNewsItem[] = [
     id: 1,
     title: "SIM Ormawa UMPKU — Sistem Informasi Manajemen Organisasi Mahasiswa",
     slug: "sim-ormawa-umpku",
-    content: "TubaTechno merancang dan mengembangkan SIM Ormawa UMPKU (ormawa.umpku.ac.id), portal digital terpadu untuk tata kelola kegiatan organisasi kemahasiswaan di Universitas Muhammadiyah PKU Surakarta.\n\nPlatform ini mendukung lebih dari 22 Ormawa aktif dengan layanan 100% digital, fitur pelacakan berkas pengajuan kegiatan secara transparan, direktori panduan administrasi, portal login pengurus, serta dukungan antarmuka dwibahasa (Indonesia / Inggris).\n\nKunjungi proyek langsung: https://ormawa.umpku.ac.id",
+    content: "TubaTechno merancang dan mengembangkan SIM Ormawa UMPKU (ormawa.umpku.ac.id), portal digital terpadu untuk tata kelola kegiatan organisasi kemahasiswaan di Universitas Muhammadiyah PKU Surakarta.\n\nPlatform ini mendukung lebih dari 22 Ormawa aktif dengan layanan 100% digital, fitur pelacakan berkas pengajuan kegiatan secara transparan, direktori panduan administrasi, portal login pengurus, serta dukungan antarmuka dwibahasa (Indonesia / Inggris).\n\nKunjungi portal utama: https://ormawa.umpku.ac.id\nPanel backend & administrasi: https://admin-ormawa.umpku.ac.id/",
     image_url: "/assets/projects/ormawa.png",
     author: "TubaTechno Studio",
     seo_title: "SIM Ormawa UMPKU | Studi Kasus TubaTechno",
@@ -304,6 +304,22 @@ export const staticNews: StaticNewsItem[] = [
     created_at: "2026-08-26T09:00:00.000Z",
     views: 57,
     project_url: "https://fik.umpku.ac.id/"
+  },
+  {
+    id: 19,
+    title: "Backend & Panel Admin SIM Ormawa UMPKU",
+    slug: "admin-ormawa-umpku",
+    content: "Pengembangan sistem backend dan panel administrasi SIM Ormawa UMPKU (admin-ormawa.umpku.ac.id) yang menjadi pusat pengelolaan data, verifikasi berkas, manajemen akun pengurus, dan kontrol operasional dari portal utama ormawa.umpku.ac.id.\n\nDirancang agar aman, cepat, dan mudah digunakan oleh admin kemahasiswaan maupun pengurus organisasi dalam memantau seluruh alur pengajuan kegiatan secara terpusat.\n\nPanel backend: https://admin-ormawa.umpku.ac.id/\nPortal utama: https://ormawa.umpku.ac.id",
+    image_url: "/assets/projects/admin-ormawa.png",
+    author: "TubaTechno",
+    seo_title: "Backend SIM Ormawa UMPKU | Studi Kasus TubaTechno",
+    seo_description: "Sistem backend dan panel administrasi terpusat untuk mengelola data, verifikasi berkas, dan operasional SIM Ormawa UMPKU.",
+    seo_keywords: "admin ormawa, backend sim ormawa, umpku, panel admin, tubatechno",
+    status: "published",
+    published_at: "2026-12-11T09:00:00.000Z",
+    created_at: "2026-12-11T09:00:00.000Z",
+    views: 118,
+    project_url: "https://admin-ormawa.umpku.ac.id/"
   }
 ];
 
