@@ -65,12 +65,12 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
 
   if (!news) {
     return {
-      title: "Tubatechno",
+      title: "TubaTechno Indonesia",
       description: "Maaf, artikel yang Anda cari tidak dapat ditemukan di portal kami.",
     };
   }
 
-  const title = "Tubatechno";
+  const title = `${news.title} — TubaTechno Indonesia`;
   const description = news.seo_description || news.content.substring(0, 160).replace(/<[^>]*>/g, "");
   const keywords = news.seo_keywords || "tubatechno, berita, iot, software house";
   const imageUrl = news.image_url || "https://images.unsplash.com/photo-1451187580459-43490279c0fa?auto=format&fit=crop&w=800&q=80";

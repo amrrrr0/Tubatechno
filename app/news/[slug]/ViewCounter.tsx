@@ -16,7 +16,9 @@ export default function ViewCounter({ id }: ViewCounterProps) {
 
     fetch(getApiUrl(`/api/news/id/${id}/view`), {
       method: "POST",
-    }).catch((err) => console.error("Error updating views:", err));
+    }).catch(() => {
+      // Backend offline — ignore silently so static mode stays error-free
+    });
   }, [id]);
 
   return null;
