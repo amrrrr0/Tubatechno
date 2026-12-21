@@ -204,178 +204,106 @@ export default async function ArticleDetailPage({ params }: PageProps) {
     }
   };
 
+  const imgSrc =
+    (news.image_url ? news.image_url.replace(/^https?:\/\/localhost:5000/, "") : null) ||
+    "https://images.unsplash.com/photo-1451187580459-43490279c0fa?auto=format&fit=crop&w=1600&q=80";
+
   return (
-    <main className="motion-page bg-[#f8fafc] text-slate-900 w-full overflow-hidden min-h-screen flex flex-col justify-between font-jakarta">
+    <main className="bg-[#0a0a0a] text-[#e7e4de] w-full overflow-x-clip min-h-screen flex flex-col font-jakarta">
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
       />
       <ViewCounter id={news.id} />
 
-      <div className={`${styles.paddingX} ${styles.flexCenter} bg-[#f8fafc]/90 backdrop-blur-md sticky top-0 z-50 border-b border-slate-200/80`}>
-        <div className={`${styles.boxWidth}`}>
-          <Navbar />
+      <Navbar />
+
+      {/* Dark Fleava Article Hero */}
+      <section className="w-full bg-[#0a0a0a] pt-36 sm:pt-44 pb-16 sm:pb-20 px-6 sm:px-10 lg:px-16 border-b border-white/10">
+        <div className="max-w-[1160px] mx-auto">
+          <div className="flex flex-wrap items-center gap-4 text-[11px] sm:text-[12px] uppercase tracking-[0.22em] text-white/50 mb-8">
+            <a href="/news" className="text-[#00b4d8] hover:text-white transition-colors">
+              ← Journal
+            </a>
+            <span>/</span>
+            <span>{publishDate}</span>
+            <span>/</span>
+            <span>{readingTime} min read</span>
+          </div>
+
+          <h1 className="text-[clamp(2rem,5vw,4.2rem)] font-light tracking-[-0.035em] leading-[1.08] text-white max-w-4xl">
+            {news.title}
+          </h1>
+
+          <div className="mt-8 flex flex-wrap items-center gap-6 text-[13px] text-white/55 font-light">
+            <span>By {news.author || "TubaTechno"}</span>
+            <span>·</span>
+            <span>{(news.views || 0) + 1} views</span>
+          </div>
         </div>
-      </div>
+      </section>
 
-      <div className={`${styles.paddingX} flex-1 py-10 sm:py-14`}>
-        <div className={`${styles.boxWidth}`}>
-          <ScrollReveal variant="fade-up" duration={700}>
-            <div className="mb-6 flex flex-col gap-3">
-              <nav className="flex text-[12px] font-jakarta text-slate-500 items-center gap-1.5 select-none">
-                <a href="/" className="hover:text-slate-900 transition-colors">Beranda</a>
-                <span className="text-slate-300">/</span>
-                <a href="/news" className="hover:text-slate-900 transition-colors">Berita</a>
-                <span className="text-slate-300">/</span>
-                <span className="text-[#0077b6] font-semibold truncate max-w-[200px] sm:max-w-xs">{news.title}</span>
-              </nav>
+      {/* Cream Fleava Editorial Body */}
+      <article className="w-full bg-[#f4f1ec] text-[#141414] px-6 sm:px-10 lg:px-16 py-16 sm:py-24">
+        <div className="max-w-[1160px] mx-auto">
+          <div className="w-full aspect-[16/9] max-h-[560px] overflow-hidden bg-[#e2dfd8] mb-14 sm:mb-20">
+            {/* eslint-disable-next-line @next/next/no-img-element */}
+            <img
+              src={imgSrc}
+              alt={news.title}
+              className="w-full h-full object-cover"
+            />
+          </div>
 
-              <a
-                href="/news"
-                className="inline-flex items-center gap-2 font-jakarta font-semibold text-[13px] text-slate-600 hover:text-[#0077b6] transition-colors group w-fit"
-              >
-                <svg
-                  width="16"
-                  height="16"
-                  viewBox="0 0 24 24"
-                  fill="none"
-                  stroke="currentColor"
-                  strokeWidth="2.5"
-                  className="group-hover:-translate-x-1 transition-transform"
+          <div className="max-w-[760px] mx-auto">
+            <p className="text-[16.5px] sm:text-[18.5px] leading-[1.85] text-[#141414]/82 font-light whitespace-pre-line">
+              {news.content}
+            </p>
+
+            {keywordsArray.length > 0 && (
+              <div className="mt-14 pt-8 border-t border-[#141414]/15 flex flex-wrap items-center gap-x-5 gap-y-2 text-[12px] uppercase tracking-[0.18em] text-[#141414]/55">
+                {keywordsArray.map((keyword, i) => (
+                  <span key={i}>#{keyword}</span>
+                ))}
+              </div>
+            )}
+          </div>
+        </div>
+      </article>
+
+      {/* More Stories Strip */}
+      {otherNewsList.length > 0 && (
+        <section className="w-full bg-[#e9e8e4] text-[#141414] px-6 sm:px-10 lg:px-16 py-20 sm:py-28">
+          <div className="max-w-[1160px] mx-auto">
+            <p className="text-[11px] sm:text-[12px] uppercase tracking-[0.24em] text-[#141414]/55 mb-10">
+              / More Stories
+            </p>
+            <div className="border-t border-[#141414]/15">
+              {otherNewsList.slice(0, 4).map((item, idx) => (
+                <a
+                  key={item.id}
+                  href={`/news/${item.slug}`}
+                  className="group flex flex-col sm:flex-row sm:items-center justify-between gap-3 py-7 border-b border-[#141414]/15 transition-colors hover:border-[#141414]/40"
                 >
-                  <line x1="19" y1="12" x2="5" y2="12" />
-                  <polyline points="12 19 5 12 12 5" />
-                </svg>
-                Kembali ke Semua Berita
-              </a>
+                  <div className="flex items-baseline gap-4">
+                    <span className="text-[11px] font-medium tracking-[0.16em] text-[#0077b6]">
+                      0{idx + 1}
+                    </span>
+                    <h3 className="text-[clamp(1.2rem,2vw,1.65rem)] font-light tracking-[-0.02em] text-[#141414] group-hover:translate-x-1.5 transition-transform">
+                      {item.title}
+                    </h3>
+                  </div>
+                  <span className="text-[12px] uppercase tracking-[0.16em] text-[#141414]/50 group-hover:text-[#0077b6] whitespace-nowrap">
+                    Read →
+                  </span>
+                </a>
+              ))}
             </div>
-          </ScrollReveal>
-
-          <div className="flex flex-col lg:flex-row gap-8 items-start">
-            {/* Sidebar */}
-            <ScrollReveal variant="fade-up" duration={900} delay={100}>
-              <aside className="w-full lg:w-[280px] xl:w-[320px] flex-shrink-0">
-                <div className="sticky top-24 bg-white rounded-2xl border border-slate-200/90 p-5 shadow-[0_2px_8px_rgba(0,119,182,0.02)]">
-                  <h3 className="font-jakarta font-bold text-[12px] text-[#0077b6] uppercase tracking-wider mb-4 pb-3 border-b border-slate-100 flex items-center justify-between">
-                    <span>Berita Lainnya</span>
-                    <span className="text-[11px] font-normal text-slate-400 lowercase">{otherNewsList.length} artikel</span>
-                  </h3>
-
-                  <div className="flex flex-col gap-2.5 max-h-[60vh] overflow-y-auto pr-1">
-                    {otherNewsList.map((item) => (
-                      <a
-                        key={item.id}
-                        href={`/news/${item.slug}`}
-                        className="group block p-2.5 rounded-xl hover:bg-sky-50/50 border border-transparent hover:border-sky-100 transition-all duration-150"
-                      >
-                        <h4 className="font-jakarta font-medium text-[13px] leading-snug text-slate-700 group-hover:text-[#0077b6] transition-colors line-clamp-2">
-                          {item.title}
-                        </h4>
-                        <span className="text-[11px] text-slate-400 mt-1 block">
-                          {item.author}
-                        </span>
-                      </a>
-                    ))}
-
-                    {otherNewsList.length === 0 && (
-                      <p className="text-[12px] font-jakarta text-slate-400 italic py-2 select-none">
-                        Tidak ada berita lain.
-                      </p>
-                    )}
-                  </div>
-                </div>
-              </aside>
-            </ScrollReveal>
-
-            {/* Article */}
-            <ScrollReveal variant="fade-up" duration={1000} delay={60}>
-              <article className="flex-1 bg-white rounded-2xl overflow-hidden border border-slate-200/90 shadow-[0_2px_12px_rgba(0,119,182,0.03)]">
-                <div className="relative w-full h-[280px] sm:h-[380px] bg-slate-100 overflow-hidden">
-                  {/* eslint-disable-next-line @next/next/no-img-element */}
-                  <img
-                    src={(news.image_url ? news.image_url.replace(/^https?:\/\/localhost:5000/, "") : null) || "https://images.unsplash.com/photo-1451187580459-43490279c0fa?auto=format&fit=crop&w=800&q=80"}
-                    alt={news.title}
-                    className="w-full h-full object-cover"
-                  />
-                </div>
-
-                <div className="p-6 sm:p-10">
-                  <div className="flex items-center justify-between mb-4 flex-wrap gap-2">
-                    <span className="inline-block px-3 py-1 rounded-full font-jakarta font-semibold text-[11px] uppercase tracking-wider text-[#0077b6] bg-sky-50 border border-sky-100">
-                      Berita &amp; Artikel
-                    </span>
-                    <span className="flex items-center gap-1.5 text-[12px] font-jakarta text-slate-500 select-none">
-                      <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
-                        <circle cx="12" cy="12" r="10" />
-                        <polyline points="12 6 12 12 16 14" />
-                      </svg>
-                      {readingTime} menit baca
-                    </span>
-                  </div>
-
-                  <h1 className="font-jakarta font-extrabold text-[24px] sm:text-[32px] leading-tight text-slate-900 mb-4">
-                    {news.title}
-                  </h1>
-
-                  <div className="flex flex-wrap items-center gap-x-4 gap-y-2 text-[12px] text-slate-500 font-jakarta border-b border-slate-100 pb-5 mb-6">
-                    <span className="flex items-center gap-1.5">
-                      <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
-                        <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2" />
-                        <circle cx="12" cy="7" r="4" />
-                      </svg>
-                      Penulis: <strong className="text-slate-800 font-medium">{news.author}</strong>
-                    </span>
-                    <span className="text-slate-300">|</span>
-                    <span className="flex items-center gap-1.5">
-                      <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
-                        <rect x="3" y="4" width="18" height="18" rx="2" ry="2" />
-                        <line x1="16" y1="2" x2="16" y2="6" />
-                        <line x1="8" y1="2" x2="8" y2="6" />
-                        <line x1="3" y1="10" x2="21" y2="10" />
-                      </svg>
-                      {publishDate}
-                    </span>
-                    <span className="text-slate-300">|</span>
-                    <span className="flex items-center gap-1.5">
-                      <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
-                        <path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z" />
-                        <circle cx="12" cy="12" r="3" />
-                      </svg>
-                      {news.views + 1} tayangan
-                    </span>
-                  </div>
-
-                  <p className="font-jakarta text-[14.5px] sm:text-[15.5px] leading-[28px] text-slate-700 whitespace-pre-line">
-                    {news.content}
-                  </p>
-
-                  {keywordsArray.length > 0 && (
-                    <div className="flex flex-wrap items-center gap-2 mt-8 pt-6 border-t border-slate-100">
-                      <span className="font-jakarta text-[12px] text-slate-500 mr-2">Topik:</span>
-                      {keywordsArray.map((keyword, i) => (
-                        <span
-                          key={i}
-                          className="px-2.5 py-1 rounded-md bg-sky-50 text-[#0077b6] text-[11px] font-jakarta border border-sky-100"
-                        >
-                          #{keyword}
-                        </span>
-                      ))}
-                    </div>
-                  )}
-                </div>
-              </article>
-            </ScrollReveal>
           </div>
-        </div>
-      </div>
+        </section>
+      )}
 
-      <ScrollReveal variant="fade-up" duration={800}>
-        <div className={`bg-white border-t border-slate-200/90 ${styles.paddingX}`}>
-          <div className={`${styles.boxWidth}`}>
-            <Footer />
-          </div>
-        </div>
-      </ScrollReveal>
+      <Footer />
     </main>
   );
 }

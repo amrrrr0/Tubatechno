@@ -1,41 +1,36 @@
-import styles from "@/styles/style";
 import { Navbar, Pricing, Footer } from "@/components";
-import ScrollReveal from "@/components/ScrollReveal";
+import FleavaCursor from "@/components/ui/FleavaCursor";
 
 export const metadata = {
-  title: "Tubatechno",
-  description: "Daftar harga dan paket layanan pembuatan website kustom, penyewaan web siap pakai, aplikasi mobile, dan IT maintenance Tubatechno.",
+  title: "Pricing — TubaTechno Indonesia",
+  description:
+    "Daftar harga dan paket layanan pembuatan website kustom, penyewaan web siap pakai, aplikasi mobile, dan IT maintenance TubaTechno Indonesia.",
 };
 
 const PricingPage = () => {
   return (
-    <main id="pricing-page" className="motion-page bg-[#f4f1ec] text-[#141414] w-full min-h-screen flex flex-col relative overflow-hidden font-jakarta">
-      {/* Dark Fleava-matching Top Band for Crisp White Navbar */}
-      <div className="w-full bg-[#0a0a0a] pt-[72px] sm:pt-[88px] pb-14 sm:pb-18 px-6 sm:px-10 lg:px-16 text-[#e7e4de]">
-        <div className="max-w-[1320px] mx-auto">
-          <p className="text-[11px] uppercase tracking-[0.24em] text-[#00b4d8] mb-4">
-            / Investment &amp; Packages
-          </p>
-          <h1 className="text-[clamp(2.2rem,5vw,4.2rem)] font-light tracking-[-0.035em] leading-[1.08] text-white">
-            Paket Layanan &amp; Harga.
-          </h1>
-        </div>
-      </div>
-
-      {/* Global Fixed Navbar */}
+    <main className="bg-[#0a0a0a] text-[#e7e4de] w-full min-h-screen flex flex-col relative overflow-x-clip font-jakarta">
+      <FleavaCursor />
       <Navbar />
 
-      {/* Main Pricing Content */}
-      <div className="w-full flex flex-col relative z-10 py-8 sm:py-12">
-        <ScrollReveal>
-          <Pricing />
-        </ScrollReveal>
-      </div>
+      {/* Dark Fleava Editorial Hero Band */}
+      <section className="w-full bg-[#0a0a0a] pt-36 sm:pt-44 pb-20 sm:pb-24 px-6 sm:px-10 lg:px-16 text-[#e7e4de] border-b border-white/10">
+        <div className="max-w-[1320px] mx-auto">
+          <p className="text-[11px] sm:text-[12px] uppercase tracking-[0.24em] text-[#00b4d8] mb-5">
+            / Investment &amp; Packages
+          </p>
+          <h1 className="text-[clamp(2.6rem,6vw,5.4rem)] font-light tracking-[-0.035em] leading-[1.04] text-white max-w-4xl">
+            Paket Layanan &amp; Harga.
+          </h1>
+          <p className="mt-6 text-[15px] sm:text-[17px] text-white/55 font-light max-w-xl leading-[1.7]">
+            Skema kerjasama yang jernih, terukur, dan dirancang mengikuti skala bisnis Anda — tanpa biaya tersembunyi.
+          </p>
+        </div>
+      </section>
 
-      {/* Full-Bleed Edge-to-Edge Footer */}
-      <div className="w-full mt-auto relative z-10">
-        <Footer />
-      </div>
+      <Pricing />
+
+      <Footer />
     </main>
   );
 };

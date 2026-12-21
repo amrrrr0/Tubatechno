@@ -1,40 +1,27 @@
-import styles from "@/styles/style";
 import { Navbar, Footer, News } from "@/components";
-import ScrollReveal from "@/components/ScrollReveal";
+import FleavaCursor from "@/components/ui/FleavaCursor";
 import { getApiUrl } from "@/utils/api";
 import { staticNews } from "@/constants/staticData";
 import type { Metadata } from "next";
 
 export const metadata: Metadata = {
-  title: "Tubatechno",
-  description: "Pantau wawasan industri, solusi IoT, dan rilis teknologi terbaru dari tim TubaTechno. Dapatkan wawasan teknologi berkualitas.",
-  keywords: "tubatechno, berita teknologi, iot indonesia, software house surakarta, umpk",
-  alternates: {
-    canonical: "/news",
-  },
-  openGraph: {
-    title: "Tubatechno",
-    description: "Pantau wawasan industri, solusi IoT, dan rilis teknologi terbaru dari tim TubaTechno.",
-    type: "website",
-    url: "/news",
-    siteName: "Tubatechno",
-  },
-  twitter: {
-    card: "summary_large_image",
-    title: "Tubatechno",
-    description: "Pantau wawasan industri, solusi IoT, dan rilis teknologi terbaru dari tim TubaTechno.",
-  }
+  title: "Journal — TubaTechno Indonesia",
+  description:
+    "Pantau wawasan industri, solusi IoT, dan rilis teknologi terbaru dari tim TubaTechno Indonesia.",
+  keywords: "tubatechno, berita teknologi, iot indonesia, software house surakarta",
+  alternates: { canonical: "/news" },
 };
 
 async function getPublishedNews() {
   try {
     const res = await fetch(getApiUrl("/api/news?status=published"), {
-      next: { revalidate: 60 }
+      next: { revalidate: 60 },
     });
     const data = await res.json();
-    return (data.success && Array.isArray(data.data) && data.data.length > 0) ? data.data : staticNews;
-  } catch (err) {
-    console.error("Gagal mengambil berita di server:", err);
+    return data.success && Array.isArray(data.data) && data.data.length > 0
+      ? data.data
+      : staticNews;
+  } catch {
     return staticNews;
   }
 }
@@ -43,48 +30,31 @@ export default async function NewsPage() {
   const initialNews = await getPublishedNews();
 
   return (
-    <main className="motion-page bg-[#f4f1ec] text-[#141414] w-full overflow-hidden min-h-screen flex flex-col justify-between font-jakarta">
+    <main className="bg-[#0a0a0a] text-[#e7e4de] w-full overflow-x-clip min-h-screen flex flex-col justify-between font-jakarta">
+      <FleavaCursor />
       <Navbar />
 
-      <div className="w-full bg-[#0a0a0a] pt-[72px] sm:pt-[88px] pb-14 sm:pb-18 px-6 sm:px-10 lg:px-16 text-[#e7e4de]">
+      <section className="w-full bg-[#0a0a0a] pt-36 sm:pt-44 pb-20 sm:pb-24 px-6 sm:px-10 lg:px-16 border-b border-white/10">
         <div className="max-w-[1320px] mx-auto">
-          <p className="text-[11px] uppercase tracking-[0.24em] text-[#00b4d8] mb-4">
+          <p className="text-[11px] sm:text-[12px] uppercase tracking-[0.24em] text-[#00b4d8] mb-5">
             / Journal &amp; Insight
           </p>
-          <h1 className="text-[clamp(2.2rem,5vw,4.2rem)] font-light tracking-[-0.035em] leading-[1.08] text-white">
+          <h1 className="text-[clamp(2.6rem,6vw,5.4rem)] font-light tracking-[-0.035em] leading-[1.04] text-white max-w-4xl">
             Stories &amp; Technology.
           </h1>
+          <p className="mt-6 text-[15px] sm:text-[17px] text-white/55 font-light max-w-xl leading-[1.7]">
+            Catatan rekayasa, wawasan produk digital, dan pembaruan terbaru dari studio kami di Surakarta.
+          </p>
+        </div>
+      </section>
+
+      <div className="w-full bg-[#f4f1ec] text-[#141414] flex-1 px-6 sm:px-10 lg:px-16 py-16 sm:py-24">
+        <div className="max-w-[1320px] mx-auto">
+          <News isDashboard={false} initialNews={initialNews} />
         </div>
       </div>
 
-      <div className={`${styles.paddingX} flex-1 py-10 sm:py-14`}>
-        <div className={`${styles.boxWidth} mx-auto`}>
-          <ScrollReveal>
-            <div className="mb-6">
-              <a
-                href="/"
-                className="inline-flex items-center gap-2 font-jakarta font-semibold text-[13px] text-[#141414]/65 hover:text-[#0077b6] transition-colors group"
-              >
-                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5"
-                  className="group-hover:-translate-x-1 transition-transform">
-                  <line x1="19" y1="12" x2="5" y2="12" />
-                  <polyline points="12 19 5 12 12 5" />
-                </svg>
-                Kembali ke Beranda
-              </a>
-            </div>
-          </ScrollReveal>
-
-          <ScrollReveal>
-            <News isDashboard={false} initialNews={initialNews} />
-          </ScrollReveal>
-        </div>
-      </div>
-
-      {/* Full-Bleed Edge-to-Edge Footer */}
-      <div className="w-full mt-auto relative z-10">
-        <Footer />
-      </div>
+      <Footer />
     </main>
   );
 }

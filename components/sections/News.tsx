@@ -342,145 +342,237 @@ const News: React.FC<NewsProps> = ({ isDashboard = false, initialNews }) => {
         { key: "published", label: "Telah Terbit" },
       ];
 
-  const effectiveList = filteredNews.length > 0 ? filteredNews : staticNews;
+  const effectiveList = filteredNews.length > 0 ? filteredNews : searchQuery.trim() ? [] : staticNews;
   const displayedNews = isDashboard ? effectiveList.slice(0, 3) : effectiveList;
 
+  const formatDateShort = (dateStr: string | null) => {
+    if (!dateStr) return "—";
+    try {
+      return new Date(dateStr).toLocaleDateString("id-ID", {
+        day: "numeric",
+        month: "short",
+        year: "numeric",
+      });
+    } catch {
+      return "—";
+    }
+  };
+
   return (
-    <section id="news" className="sm:py-16 py-10 flex flex-col relative border-t border-slate-200/80">
-      {/* Background gradients */}
-      <div className="absolute z-[0] w-[40%] h-[40%] -left-[20%] rounded-full blue__gradient pointer-events-none opacity-40" />
-
-      {/* Header Row */}
-      <div className="w-full flex flex-col items-center text-center sm:mb-14 mb-10 relative z-[1] font-jakarta">
-        <span className="text-[12px] font-semibold tracking-[0.2em] text-[#0077b6] uppercase mb-3 block">
-          PUBLIKASI & WAWASAN TEKNOLOGI
-        </span>
-        <h2 className="font-extrabold text-[32px] sm:text-[44px] lg:text-[48px] text-slate-900 leading-[1.12] tracking-[-0.03em]">
-          Artikel & Catatan Rekayasa <br className="hidden sm:inline" />
-          <span className="text-transparent bg-clip-text bg-gradient-to-r from-[#00b4d8] to-[#0077b6] italic">
-            Terbaru.
-          </span>
-        </h2>
-        <p className="font-normal text-slate-600 text-[15px] sm:text-[17px] leading-[1.75] max-w-2xl mt-4">
-          Eksplorasi wawasan industri, arsitektur perangkat lunak, dan catatan rilis teknologi dari tim TubaTechno.
-        </p>
-
-        {/* CTA write news - Only visible to Admin on the full page (not dashboard) */}
-        {!isDashboard && isAdmin && (
-          <button
-            onClick={() => { setEditNews(null); setShowForm(true); }}
-            className="flex items-center gap-2 px-5 py-3 rounded-xl font-jakarta font-semibold text-[14px] text-white bg-gradient-to-r from-[#0077b6] to-[#00b4d8] hover:from-[#005f73] hover:to-[#0077b6] transition-all shadow-md shadow-[#00b4d8]/20 cursor-pointer whitespace-nowrap"
-          >
-            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round">
-              <path d="M12 5v14M5 12h14" />
-            </svg>
-            Tambah Berita
-          </button>
-        )}
-      </div>
-
-      {/* Filter and Search Bar Row - Hidden in Dashboard */}
+    <section id="news" className="flex flex-col relative font-jakarta text-[#141414]">
+      {/* Filter & Search Bar Row (Minimalist Fleava Underlines) */}
       {!isDashboard && (
-        <div className="flex flex-col sm:flex-row gap-4 items-center justify-between mb-8 relative z-[1] w-full">
-          {/* Tabs for filters */}
-          <div className="flex bg-slate-50 border border-slate-100 p-1 rounded-xl w-full sm:w-auto shadow-[inset_0_1px_3px_rgba(0,4,15,0.03)]">
-            {tabs.map((tab) => (
-              <button
-                key={tab.key}
-                onClick={() => setStatusFilter(tab.key as any)}
-                className={`flex-1 sm:flex-initial px-4.5 py-2 text-[12px] font-semibold font-jakarta rounded-lg transition-all cursor-pointer ${
-                  statusFilter === tab.key
-                    ? "bg-white text-primary-dark shadow-[0_2px_8px_rgba(0,4,15,0.08)] border border-slate-200/50"
-                    : "text-slate-600 hover:text-primary-dark"
-                }`}
-              >
-                {tab.label}
-              </button>
-            ))}
+        <div className="flex flex-col md:flex-row gap-6 md:items-end justify-between border-b border-[#141414]/15 pb-5 mb-4 w-full">
+          <div className="flex flex-wrap items-center gap-6 sm:gap-8">
+            {tabs.map((tab) => {
+              const active = statusFilter === tab.key;
+              return (
+                <button
+                  key={tab.key}
+                  type="button"
+                  onClick={() => setStatusFilter(tab.key as any)}
+                  className={`relative pb-2 text-[12.5px] sm:text-[13px] uppercase tracking-[0.18em] transition-colors cursor-pointer ${
+                    active ? "text-[#141414] font-semibold" : "text-[#141414]/45 hover:text-[#141414]/80 font-normal"
+                  }`}
+                >
+                  {tab.label}
+                  <span
+                    className={`absolute bottom-0 left-0 right-0 h-[1.5px] bg-[#0077b6] transition-transform duration-300 origin-left ${
+                      active ? "scale-x-100" : "scale-x-0"
+                    }`}
+                  />
+                </button>
+              );
+            })}
           </div>
 
-          {/* Search Input */}
-          <div className="relative w-full sm:w-[320px]">
-            <input
-              type="text"
-              placeholder="Cari berita, konten, atau penulis..."
-              value={searchQuery}
-              onChange={(e) => setSearchQuery(e.target.value)}
-              className="w-full bg-white border border-gray-200 rounded-xl px-4 py-2.5 pl-10 font-jakarta text-[13px] text-primary-dark placeholder:text-gray-400 focus:outline-none focus:border-[#00b4d8] focus:ring-1 focus:ring-[#00b4d8] transition-all shadow-[0_2px_16px_rgba(0,4,15,0.06)]"
-            />
-            <svg
-              width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#4b5563" strokeWidth="2.5"
-              className="absolute left-3.5 top-3.5"
-            >
-              <circle cx="11" cy="11" r="8" />
-              <line x1="21" y1="21" x2="16.65" y2="16.65" />
-            </svg>
+          <div className="flex items-center gap-5 w-full md:w-auto">
+            <div className="relative flex-1 md:w-[300px]">
+              <input
+                type="text"
+                placeholder="Cari artikel..."
+                value={searchQuery}
+                onChange={(e) => setSearchQuery(e.target.value)}
+                className="w-full bg-transparent border-b border-[#141414]/25 focus:border-[#0077b6] pb-2 pl-6 pr-2 text-[14px] text-[#141414] placeholder:text-[#141414]/40 focus:outline-none transition-colors"
+              />
+              <svg
+                width="14"
+                height="14"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                strokeWidth="2"
+                className="absolute left-0 top-1 text-[#141414]/45"
+              >
+                <circle cx="11" cy="11" r="8" />
+                <line x1="21" y1="21" x2="16.65" y2="16.65" />
+              </svg>
+            </div>
+
+            {isAdmin && (
+              <button
+                type="button"
+                onClick={() => {
+                  setEditNews(null);
+                  setShowForm(true);
+                }}
+                className="px-4 py-2 border border-[#141414] text-[11px] uppercase tracking-[0.18em] font-medium hover:bg-[#141414] hover:text-white transition-colors cursor-pointer whitespace-nowrap"
+              >
+                + Artikel
+              </button>
+            )}
           </div>
         </div>
       )}
 
-      {/* Grid of news cards */}
-      <div className="relative z-[1] w-full">
+      {/* Fleava Editorial Hairline Article Rows */}
+      <div className="w-full">
         {loading && (
-          <div className="flex items-center justify-center py-20 gap-3">
-            <svg className="animate-spin h-6 w-6 text-[#00b4d8]" viewBox="0 0 24 24" fill="none">
-              <circle className="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" strokeWidth="4" />
-              <path className="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4z" />
-            </svg>
-            <span className="font-jakarta text-[14px] text-slate-600">Memuat berita CMS...</span>
+          <div className="py-20 text-[12px] uppercase tracking-[0.2em] text-[#141414]/50">
+            Loading journal...
           </div>
         )}
 
         {error && !loading && displayedNews.length === 0 && (
-          <div className="flex flex-col items-center justify-center py-16 gap-3 border border-slate-200 rounded-2xl bg-white shadow-xs backdrop-blur-xl">
-            <p className="font-jakarta text-[14px] text-slate-600">
-              Gagal memuat berita. Harap pastikan server backend menyala.
+          <div className="py-16 border-b border-[#141414]/15 flex items-center justify-between gap-4">
+            <p className="text-[14.5px] text-[#141414]/65 font-light">
+              Gagal memuat artikel. Pastikan server backend aktif.
             </p>
             <button
+              type="button"
               onClick={fetchNews}
-              className="font-jakarta text-[13px] text-[#00b4d8] hover:underline cursor-pointer flex items-center gap-1.5"
+              className="text-[12px] uppercase tracking-[0.18em] text-[#0077b6] border-b border-[#0077b6] pb-0.5 cursor-pointer"
             >
-              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5">
-                <path d="M21.5 2v6h-6M21.34 15.57a10 10 0 1 1-.57-8.38l5.67-5.67" />
-              </svg>
               Coba Ulang
             </button>
           </div>
         )}
 
-        {!loading && displayedNews.length > 0 && (
-          <div className="flex flex-wrap gap-5">
-            {displayedNews.map((news, index) => (
-              <NewsCard
-                key={news.id}
-                item={news}
-                delay={index * 80}
-                isAdmin={isAdmin}
-                onClick={() => handleNewsClick(news)}
-                onEdit={() => handleEditClick(news)}
-                onDelete={() => handleDeleteConfirm(news.id)}
-              />
-            ))}
-
-            {displayedNews.length === 0 && (
-              <div className="w-full text-center py-16 border border-dashed border-gray-200 rounded-2xl bg-gray-50">
-                <p className="font-jakarta text-[14px] text-slate-600">
-                  Tidak ada berita yang ditemukan.
-                </p>
-              </div>
-            )}
+        {!loading && displayedNews.length === 0 && !error && (
+          <div className="py-20 border-b border-[#141414]/15 text-[15px] text-[#141414]/55 font-light">
+            Tidak ada artikel yang cocok dengan pencarian Anda.
           </div>
+        )}
+
+        {!loading && displayedNews.length > 0 && (
+          <ol className="flex flex-col">
+            {displayedNews.map((item, idx) => {
+              const excerpt = item.seo_description || item.content.slice(0, 160) + "...";
+              const imgSrc = item.image_url
+                ? item.image_url.startsWith("http") || item.image_url.startsWith("/")
+                  ? item.image_url
+                  : getApiUrl(item.image_url)
+                : null;
+
+              return (
+                <li
+                  key={item.id}
+                  className="group border-b border-[#141414]/15 py-10 sm:py-12 transition-colors hover:border-[#141414]/40"
+                >
+                  <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 lg:gap-10 items-start">
+                    {/* Optional Clean Unrounded Thumbnail */}
+                    {imgSrc && (
+                      <button
+                        type="button"
+                        onClick={() => handleNewsClick(item)}
+                        data-cursor="Read"
+                        className="lg:col-span-3 w-full aspect-[16/10] overflow-hidden bg-[#e2dfd8] cursor-pointer text-left block"
+                      >
+                        {/* eslint-disable-next-line @next/next/no-img-element */}
+                        <img
+                          src={imgSrc}
+                          alt={item.title}
+                          className="w-full h-full object-cover grayscale-[20%] group-hover:grayscale-0 group-hover:scale-105 transition-all duration-700"
+                        />
+                      </button>
+                    )}
+
+                    <div className={imgSrc ? "lg:col-span-6" : "lg:col-span-9"}>
+                      <div className="flex flex-wrap items-center gap-4 text-[11px] uppercase tracking-[0.2em] text-[#141414]/50 mb-3">
+                        <span className="text-[#0077b6] font-medium">
+                          {String(idx + 1).padStart(2, "0")}
+                        </span>
+                        <span>{formatDateShort(item.published_at || item.created_at)}</span>
+                        <span>/ {item.author || "TubaTechno"}</span>
+                        {isAdmin && item.status === "draft" && (
+                          <span className="text-amber-700 border-b border-amber-700">Draft</span>
+                        )}
+                      </div>
+
+                      <button
+                        type="button"
+                        onClick={() => handleNewsClick(item)}
+                        data-cursor="Read"
+                        className="text-left block w-full cursor-pointer"
+                      >
+                        <h3 className="text-[clamp(1.4rem,2.4vw,2.1rem)] font-light tracking-[-0.025em] leading-[1.2] text-[#141414] group-hover:text-[#0077b6] transition-colors">
+                          {item.title}
+                        </h3>
+                      </button>
+
+                      <p className="mt-4 text-[14.5px] leading-[1.72] text-[#141414]/65 font-light line-clamp-2 max-w-2xl">
+                        {excerpt}
+                      </p>
+                    </div>
+
+                    <div className="lg:col-span-3 flex lg:flex-col items-center lg:items-end justify-between gap-4 pt-1">
+                      <button
+                        type="button"
+                        onClick={() => handleNewsClick(item)}
+                        data-cursor="Read"
+                        className="inline-flex items-center gap-3 text-[13px] font-medium text-[#141414] cursor-pointer group/btn"
+                      >
+                        <span className="border-b border-[#141414]/30 group-hover/btn:border-[#0077b6] pb-0.5 transition-colors">
+                          Baca Artikel
+                        </span>
+                        <span className="w-9 h-9 rounded-full border border-[#141414]/25 group-hover/btn:bg-[#141414] group-hover/btn:text-white flex items-center justify-center transition-all duration-300">
+                          →
+                        </span>
+                      </button>
+
+                      <div className="flex items-center gap-4 text-[11px] uppercase tracking-[0.16em] text-[#141414]/45">
+                        <span>{item.views || 0} views</span>
+                        {isAdmin && (
+                          <>
+                            <button
+                              type="button"
+                              onClick={() => handleEditClick(item)}
+                              className="text-[#0077b6] hover:underline cursor-pointer"
+                            >
+                              Edit
+                            </button>
+                            <button
+                              type="button"
+                              onClick={() => handleDeleteConfirm(item.id)}
+                              className="text-rose-600 hover:underline cursor-pointer"
+                            >
+                              Hapus
+                            </button>
+                          </>
+                        )}
+                      </div>
+                    </div>
+                  </div>
+                </li>
+              );
+            })}
+          </ol>
         )}
       </div>
 
-      {/* Berita Lainnya button below grid - Visible in Dashboard */}
+      {/* Berita Lainnya link - Visible in Dashboard mode */}
       {isDashboard && filteredNews.length > 0 && (
-        <div className="flex justify-center mt-12 relative z-[1]">
+        <div className="flex justify-center mt-12">
           <Link
             href="/news"
-            className="px-7 py-3.5 rounded-xl font-bold text-[13.5px] bg-white hover:bg-sky-50 text-slate-800 hover:text-[#0077b6] border border-slate-200/90 hover:border-[#00b4d8] transition-all shadow-xs inline-flex items-center"
+            className="inline-flex items-center gap-4 text-[13.5px] font-medium text-[#141414] group"
           >
-            Lihat Semua Artikel
+            <span className="border-b border-[#141414]/30 group-hover:border-[#0077b6] pb-0.5 transition-colors">
+              Explore the Journal
+            </span>
+            <span className="w-10 h-10 rounded-full border border-[#141414]/25 group-hover:bg-[#141414] group-hover:text-white flex items-center justify-center transition-all duration-300">
+              →
+            </span>
           </Link>
         </div>
       )}
