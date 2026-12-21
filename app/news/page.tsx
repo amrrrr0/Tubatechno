@@ -43,20 +43,27 @@ export default async function NewsPage() {
   const initialNews = await getPublishedNews();
 
   return (
-    <main className="motion-page bg-[#f8fafc] text-slate-900 w-full overflow-hidden min-h-screen flex flex-col justify-between">
-      <div className={`${styles.paddingX} ${styles.flexCenter} bg-[#f8fafc]/90 backdrop-blur-md sticky top-0 z-50 border-b border-slate-200/80`}>
-        <div className={`${styles.boxWidth}`}>
-          <Navbar />
+    <main className="motion-page bg-[#f4f1ec] text-[#141414] w-full overflow-hidden min-h-screen flex flex-col justify-between font-jakarta">
+      <Navbar />
+
+      <div className="w-full bg-[#0a0a0a] pt-[72px] sm:pt-[88px] pb-14 sm:pb-18 px-6 sm:px-10 lg:px-16 text-[#e7e4de]">
+        <div className="max-w-[1320px] mx-auto">
+          <p className="text-[11px] uppercase tracking-[0.24em] text-[#00b4d8] mb-4">
+            / Journal &amp; Insight
+          </p>
+          <h1 className="text-[clamp(2.2rem,5vw,4.2rem)] font-light tracking-[-0.035em] leading-[1.08] text-white">
+            Stories &amp; Technology.
+          </h1>
         </div>
       </div>
 
       <div className={`${styles.paddingX} flex-1 py-10 sm:py-14`}>
-        <div className={`${styles.boxWidth}`}>
+        <div className={`${styles.boxWidth} mx-auto`}>
           <ScrollReveal>
             <div className="mb-6">
               <a
                 href="/"
-                className="inline-flex items-center gap-2 font-jakarta font-semibold text-[13px] text-slate-600 hover:text-[#0077b6] transition-colors group"
+                className="inline-flex items-center gap-2 font-jakarta font-semibold text-[13px] text-[#141414]/65 hover:text-[#0077b6] transition-colors group"
               >
                 <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5"
                   className="group-hover:-translate-x-1 transition-transform">

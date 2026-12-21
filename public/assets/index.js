@@ -1,5 +1,5 @@
 
-import logo from "./brand/logo.svg";
+import logo from "./brand/logo.png";
 import quotes from "./icons/quotes.svg";
 import send from "./icons/Send.svg";
 import shield from "./icons/Shield.svg";

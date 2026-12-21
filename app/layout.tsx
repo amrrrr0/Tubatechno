@@ -12,16 +12,15 @@ const plusJakartaSans = Plus_Jakarta_Sans({
 });
 
 export const metadata: Metadata = {
-  title: "Tubatechno",
-  description: "Tubatechno adalah partner software developer dan teknologi independen.",
+  title: "TubaTechno Indonesia",
+  description: "TubaTechno Indonesia adalah studio software developer dan rekayasa digital independen di Surakarta.",
   icons: {
     icon: [
-      { url: "/assets/brand/logo.svg?v=20261110", type: "image/svg+xml" },
-      { url: "/icon.svg?v=20261110", type: "image/svg+xml" },
-      { url: "/favicon.ico?v=20261110", sizes: "any" }
+      { url: "/favicon.png?v=20261221-2", type: "image/png" },
+      { url: "/assets/brand/logo.png?v=20261221-2", type: "image/png" },
     ],
-    shortcut: "/assets/brand/logo.svg?v=20261110",
-    apple: "/assets/brand/logo.svg?v=20261110",
+    shortcut: "/favicon.png?v=20261221-2",
+    apple: "/assets/brand/logo.png?v=20261221-2",
   },
 };
 
@@ -29,14 +28,12 @@ const RootLayout = ({ children }: { children: React.ReactNode; }) => {
   return (
     <html lang="id" className={plusJakartaSans.variable}>
       <head>
-        <title>Tubatechno</title>
-        <link rel="icon" type="image/svg+xml" href="/assets/brand/logo.svg?v=20261110" />
-        <link rel="icon" type="image/svg+xml" href="/icon.svg?v=20261110" />
-        <link rel="alternate icon" href="/favicon.ico?v=20261110" />
-        <link rel="shortcut icon" href="/favicon.ico?v=20261110" />
-        <link rel="apple-touch-icon" href="/assets/brand/logo.svg?v=20261110" />
+        <title>TubaTechno Indonesia</title>
+        <link rel="icon" type="image/png" href="/favicon.png?v=20261221-2" />
+        <link rel="shortcut icon" type="image/png" href="/favicon.png?v=20261221-2" />
+        <link rel="apple-touch-icon" href="/assets/brand/logo.png?v=20261221-2" />
       </head>
-      <body className="font-sans bg-[#f8fafc] text-slate-900 antialiased selection:bg-[#00b4d8] selection:text-white">
+      <body className="font-sans bg-[#0a0a0a] text-[#e7e4de] antialiased selection:bg-[#00b4d8] selection:text-white overflow-x-hidden">
         <ScrollToTop />
         <AdminFloatingBar />
         {children}

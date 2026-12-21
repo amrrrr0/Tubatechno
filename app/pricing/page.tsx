@@ -9,15 +9,24 @@ export const metadata = {
 
 const PricingPage = () => {
   return (
-    <main id="pricing-page" className="motion-page bg-[#f8fafc] text-slate-900 w-full min-h-screen flex flex-col relative overflow-hidden font-jakarta">
-      {/* Global Ambient Radial Glow */}
-      <div className="absolute top-0 left-1/2 -translate-x-1/2 w-[1200px] h-[550px] bg-gradient-to-b from-[#00b4d8]/8 via-[#0077b6]/3 to-transparent rounded-full blur-[180px] pointer-events-none" />
+    <main id="pricing-page" className="motion-page bg-[#f4f1ec] text-[#141414] w-full min-h-screen flex flex-col relative overflow-hidden font-jakarta">
+      {/* Dark Fleava-matching Top Band for Crisp White Navbar */}
+      <div className="w-full bg-[#0a0a0a] pt-[72px] sm:pt-[88px] pb-14 sm:pb-18 px-6 sm:px-10 lg:px-16 text-[#e7e4de]">
+        <div className="max-w-[1320px] mx-auto">
+          <p className="text-[11px] uppercase tracking-[0.24em] text-[#00b4d8] mb-4">
+            / Investment &amp; Packages
+          </p>
+          <h1 className="text-[clamp(2.2rem,5vw,4.2rem)] font-light tracking-[-0.035em] leading-[1.08] text-white">
+            Paket Layanan &amp; Harga.
+          </h1>
+        </div>
+      </div>
 
       {/* Global Fixed Navbar */}
       <Navbar />
 
       {/* Main Pricing Content */}
-      <div className="w-full flex flex-col relative z-10 pt-[88px] sm:pt-[100px]">
+      <div className="w-full flex flex-col relative z-10 py-8 sm:py-12">
         <ScrollReveal>
           <Pricing />
         </ScrollReveal>

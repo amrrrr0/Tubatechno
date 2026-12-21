@@ -1,172 +1,182 @@
 "use client";
 
-import { useState, useEffect } from "react";
-import { usePathname } from "next/navigation";
-import { logo } from "@/public/assets";
-import { navLinks } from "@/constants";
-import Image from "next/image";
+import React, { useState, useEffect } from "react";
 import Link from "next/link";
+import { usePathname } from "next/navigation";
+import Image from "next/image";
+import { logo } from "@/public/assets";
+
+const primaryMenu = [
+  { label: "Home", href: "/", count: "" },
+  { label: "Works", href: "/#works", count: "04" },
+  { label: "Journal", href: "/news", count: "03" },
+  { label: "Expertise", href: "/#expertise", count: "06" },
+  { label: "Pricing", href: "/pricing", count: "" },
+];
 
 const Navbar: React.FC = () => {
-  const [toggle, setToggle] = useState(false);
-  const [scrolled, setScrolled] = useState(false);
+  const [open, setOpen] = useState(false);
   const pathname = usePathname();
 
-  const isHome = pathname === "/";
+  useEffect(() => {
+    document.body.style.overflow = open ? "hidden" : "";
+    return () => {
+      document.body.style.overflow = "";
+    };
+  }, [open]);
 
   useEffect(() => {
-    const handleScroll = () => {
-      setScrolled(window.scrollY > 30);
-    };
+    setOpen(false);
+  }, [pathname]);
 
-    window.addEventListener("scroll", handleScroll, { passive: true });
-    handleScroll();
-    return () => window.removeEventListener("scroll", handleScroll);
-  }, []);
-
-  const getLinkHref = (id: string) => {
-    return isHome ? `#${id}` : `/#${id}`;
-  };
+  const handleNavClick = () => setOpen(false);
 
   return (
-    <header
-      className={`fixed top-0 left-0 right-0 z-[999] w-full transition-all duration-300 ${
-        scrolled
-          ? "bg-[#f8fafc]/95 backdrop-blur-2xl border-b border-slate-200/90 shadow-[0_4px_20px_rgba(0,119,182,0.05)]"
-          : "bg-[#f8fafc]/80 backdrop-blur-md border-b border-slate-200/60"
-      }`}
-    >
-      <div className="w-full max-w-[1560px] 2xl:max-w-[1720px] mx-auto px-6 sm:px-10 lg:px-16 2xl:px-24 h-[68px] sm:h-[76px] flex items-center justify-between font-jakarta">
-        {/* Brand Logo - Sleek & Prominent */}
-        <a
-          href={getLinkHref("home")}
-          className="flex items-center gap-3 select-none cursor-pointer transition-transform duration-200 hover:scale-[1.02]"
-        >
-          <Image
-            src={logo}
-            alt="TubaTechno"
-            width={38}
-            height={38}
-            style={{ width: "38px", height: "38px" }}
-            className="object-contain"
+    <>
+      {/* Logo Floating (Crisp Original Blue-Teal Colors, No Bar) */}
+      <Link
+        href="/"
+        onClick={handleNavClick}
+        data-cursor=""
+        className="fixed top-0 left-6 sm:left-10 lg:left-16 h-[72px] sm:h-[88px] z-[1001] flex items-center group select-none"
+      >
+        <Image
+          src={logo}
+          alt="TubaTechno"
+          width={36}
+          height={36}
+          priority
+          className="w-8 h-8 sm:w-9 sm:h-9 object-contain transition-transform duration-300 group-hover:scale-105"
+        />
+      </Link>
+
+      {/* Wordmark Floating with Auto-Contrast Blend (No Bar) */}
+      <Link
+        href="/"
+        onClick={handleNavClick}
+        data-cursor=""
+        className="fixed top-0 left-[68px] sm:left-[88px] lg:left-[112px] h-[72px] sm:h-[88px] z-[1001] flex items-center text-white mix-blend-difference select-none font-jakarta"
+      >
+        <span className="font-semibold tracking-[-0.02em] text-[18px] sm:text-[19px]">
+          TubaTechno
+        </span>
+      </Link>
+
+      {/* Fleava Two-Line Menu Trigger Floating with Auto-Contrast Blend (No Bar) */}
+      <button
+        type="button"
+        onClick={() => setOpen((v) => !v)}
+        aria-label={open ? "Tutup Menu" : "Buka Menu"}
+        className="fixed top-0 right-6 sm:right-10 lg:right-16 h-[72px] sm:h-[88px] z-[1001] flex items-center gap-3.5 text-white cursor-pointer group select-none mix-blend-difference font-jakarta"
+      >
+        <div className="flex flex-col items-end justify-center gap-[6px] w-7">
+          <span
+            className={`block h-[1.5px] bg-white transition-all duration-300 origin-center ${
+              open ? "w-6 rotate-45 translate-y-[3.75px]" : "w-7 group-hover:w-5"
+            }`}
           />
-          <span className="font-extrabold text-[22px] sm:text-[24px] text-slate-900 tracking-tight">
-            Tuba<span className="text-[#00b4d8] font-bold">Techno</span>
-          </span>
-        </a>
-
-        {/* Navigation Links - Clean, Natural, No Dots/Pills */}
-        <nav className="hidden md:flex items-center gap-1.5 lg:gap-2.5">
-          {navLinks.map((nav) => (
-            <div key={nav.id}>
-              {(nav as any).externalUrl ? (
-                <a
-                  href={(nav as any).externalUrl}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="flex items-center px-3.5 py-2 rounded-xl font-semibold text-[15px] sm:text-[15.5px] text-slate-700 hover:text-[#0077b6] hover:bg-sky-50 transition-all duration-200"
-                >
-                  {nav.title}
-                </a>
-              ) : (nav as any).route ? (
-                <Link
-                  href={(nav as any).route}
-                  className="px-3.5 py-2 rounded-xl font-semibold text-[15px] sm:text-[15.5px] text-slate-700 hover:text-[#0077b6] hover:bg-sky-50 transition-all duration-200 block"
-                >
-                  {nav.title}
-                </Link>
-              ) : (
-                <a
-                  href={getLinkHref(nav.id)}
-                  className="px-3.5 py-2 rounded-xl font-semibold text-[15px] sm:text-[15.5px] text-slate-700 hover:text-[#0077b6] hover:bg-sky-50 transition-all duration-200 block"
-                >
-                  {nav.title}
-                </a>
-              )}
-            </div>
-          ))}
-        </nav>
-
-        {/* CTA Button - Bold & Confident */}
-        <div className="hidden sm:flex items-center">
-          <a
-            href={getLinkHref("contact")}
-            className="flex items-center px-6 py-2.5 sm:py-3 rounded-xl font-bold text-[14px] sm:text-[14.5px] text-white bg-gradient-to-r from-[#00b4d8] to-[#0077b6] hover:from-[#0096c7] hover:to-[#023e8a] shadow-[0_4px_16px_rgba(0,180,216,0.25)] hover:shadow-[0_6px_22px_rgba(0,180,216,0.35)] transition-all duration-200 cursor-pointer select-none"
-          >
-            Konsultasi Proyek
-          </a>
+          <span
+            className={`block h-[1.5px] bg-white transition-all duration-300 origin-center ${
+              open ? "w-6 -rotate-45 -translate-y-[3.75px]" : "w-4 group-hover:w-7"
+            }`}
+          />
         </div>
+        <span className="text-[12px] uppercase tracking-[0.2em] font-medium">
+          {open ? "Close" : "Menu"}
+        </span>
+      </button>
 
-        {/* Mobile Menu Trigger */}
-        <div className="md:hidden flex items-center">
-          <button
-            type="button"
-            onClick={() => setToggle((prev) => !prev)}
-            className="w-10 h-10 rounded-xl bg-white border border-slate-200 text-slate-800 hover:bg-slate-50 flex items-center justify-center transition-colors cursor-pointer shadow-xs"
-            aria-label="Toggle Navigation"
-          >
-            {toggle ? (
-              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round">
-                <line x1="18" y1="6" x2="6" y2="18" />
-                <line x1="6" y1="6" x2="18" y2="18" />
-              </svg>
-            ) : (
-              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round">
-                <line x1="3" y1="6" x2="21" y2="6" />
-                <line x1="3" y1="12" x2="21" y2="12" />
-                <line x1="3" y1="18" x2="21" y2="18" />
-              </svg>
-            )}
-          </button>
+      {/* Full-Screen Fleava Dark Overlay Menu */}
+      <div
+        className={`fixed inset-0 z-[999] bg-[#0b0b0b] text-[#e7e4de] transition-all duration-500 ease-[cubic-bezier(0.76,0,0.24,1)] ${
+          open
+            ? "opacity-100 pointer-events-auto"
+            : "opacity-0 pointer-events-none"
+        }`}
+      >
+        {/* Subtle Ambient Glow matching Logo */}
+        <div className="absolute -bottom-40 -right-40 w-[620px] h-[620px] rounded-full bg-[#0077b6]/15 blur-[160px] pointer-events-none" />
+        <div className="absolute top-1/4 -left-40 w-[420px] h-[420px] rounded-full bg-[#00b4d8]/10 blur-[140px] pointer-events-none" />
 
-          {toggle && (
-            <div className="p-5 bg-white/98 backdrop-blur-2xl border border-slate-200 shadow-xl absolute top-16 right-4 min-w-[240px] rounded-2xl z-[1000] flex flex-col gap-3 font-jakarta">
-              <ul className="list-none flex flex-col gap-1.5 w-full">
-                {navLinks.map((nav) => (
-                  <li key={nav.id} className="w-full">
-                    {(nav as any).externalUrl ? (
-                      <a
-                        href={(nav as any).externalUrl}
-                        target="_blank"
-                        rel="noopener noreferrer"
-                        onClick={() => setToggle(false)}
-                        className="flex items-center px-4 py-2.5 rounded-xl text-[15px] font-semibold text-slate-800 hover:text-[#0077b6] hover:bg-sky-50 transition-colors"
-                      >
-                        {nav.title}
-                      </a>
-                    ) : (nav as any).route ? (
-                      <Link
-                        href={(nav as any).route}
-                        onClick={() => setToggle(false)}
-                        className="px-4 py-2.5 rounded-xl text-[15px] font-semibold text-slate-800 hover:text-[#0077b6] hover:bg-sky-50 transition-colors block"
-                      >
-                        {nav.title}
-                      </Link>
-                    ) : (
-                      <a
-                        href={getLinkHref(nav.id)}
-                        onClick={() => setToggle(false)}
-                        className="px-4 py-2.5 rounded-xl text-[15px] font-semibold text-slate-800 hover:text-[#0077b6] hover:bg-sky-50 transition-colors block"
-                      >
-                        {nav.title}
-                      </a>
+        <div className="relative z-10 w-full h-full px-6 sm:px-10 lg:px-16 pt-28 pb-10 flex flex-col justify-between overflow-y-auto font-jakarta">
+          {/* Giant Primary Menu Links */}
+          <nav className="my-auto">
+            <ol className="flex flex-col gap-1 sm:gap-2 group/menu">
+              {primaryMenu.map((item, idx) => (
+                <li
+                  key={item.label}
+                  className="transition-all duration-500"
+                  style={{
+                    transitionDelay: open ? `${100 + idx * 55}ms` : "0ms",
+                    transform: open ? "translateY(0)" : "translateY(28px)",
+                    opacity: open ? 1 : 0,
+                  }}
+                >
+                  <Link
+                    href={item.href}
+                    onClick={handleNavClick}
+                    data-cursor="Go"
+                    className="inline-flex items-start gap-2 text-[clamp(2.4rem,6.5vw,5.4rem)] font-light tracking-[-0.03em] leading-[1.08] text-[#e7e4de] hover:text-white group-hover/menu:opacity-35 hover:!opacity-100 transition-all duration-300"
+                  >
+                    <span>{item.label}</span>
+                    {item.count && (
+                      <sup className="text-[13px] sm:text-[15px] font-normal text-[#00b4d8] tracking-[0.06em] mt-3 sm:mt-5">
+                        {item.count}
+                      </sup>
                     )}
-                  </li>
-                ))}
-              </ul>
+                  </Link>
+                </li>
+              ))}
+            </ol>
+          </nav>
 
+          {/* Bottom Address & Quick Links Row (Exact Fleava Footer-inside-Menu) */}
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-8 pt-8 border-t border-white/10 text-[13px] text-white/60">
+            <div>
+              <p className="text-white font-medium mb-1.5">Surakarta, Indonesia</p>
+              <p className="leading-relaxed">
+                Jl. Tulang Bawang Tengah No. 26,<br />
+                Kadipiro, Banjarsari, Surakarta 57136
+              </p>
+            </div>
+            <div>
+              <p className="text-white font-medium mb-1.5">Kontak</p>
               <a
-                href={getLinkHref("contact")}
-                onClick={() => setToggle(false)}
-                className="w-full mt-1 py-3 rounded-xl font-bold text-[14px] text-white bg-gradient-to-r from-[#00b4d8] to-[#0077b6] shadow-md shadow-[#00b4d8]/20 text-center block"
+                href="mailto:contact@tubatechno.com"
+                className="block hover:text-white transition-colors"
               >
-                Konsultasi Proyek
+                contact@tubatechno.com
+              </a>
+              <a
+                href="https://wa.me/6281234567890"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="block hover:text-white transition-colors mt-1"
+              >
+                WhatsApp Consultation →
               </a>
             </div>
-          )}
+            <div className="flex flex-col gap-1.5">
+              <Link href="/pricing" onClick={handleNavClick} className="hover:text-white transition-colors">
+                Paket &amp; Harga
+              </Link>
+              <Link href="/news" onClick={handleNavClick} className="hover:text-white transition-colors">
+                Journal &amp; Insight
+              </Link>
+              <Link href="/admin/login" onClick={handleNavClick} className="hover:text-white transition-colors">
+                Admin Portal
+              </Link>
+            </div>
+            <div className="flex items-end sm:justify-end gap-5 text-white/80 font-medium">
+              <a href="https://www.instagram.com/" target="_blank" rel="noopener noreferrer" className="hover:text-[#00b4d8] transition-colors">Ig</a>
+              <a href="https://www.facebook.com/" target="_blank" rel="noopener noreferrer" className="hover:text-[#00b4d8] transition-colors">Fb</a>
+              <a href="https://twitter.com/" target="_blank" rel="noopener noreferrer" className="hover:text-[#00b4d8] transition-colors">Tw</a>
+              <a href="https://www.linkedin.com/" target="_blank" rel="noopener noreferrer" className="hover:text-[#00b4d8] transition-colors">In</a>
+            </div>
+          </div>
         </div>
       </div>
-    </header>
+    </>
   );
 };
 
