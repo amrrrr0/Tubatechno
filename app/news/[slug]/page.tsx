@@ -5,6 +5,7 @@ import { getApiUrl } from "@/utils/api";
 import { staticNews } from "@/constants/staticData";
 import ScrollReveal from "@/components/ScrollReveal";
 import ViewCounter from "./ViewCounter";
+import LaptopMockupShowcase from "@/components/ui/LaptopMockupShowcase";
 import type { Metadata } from "next";
 
 export async function generateStaticParams() {
@@ -228,12 +229,11 @@ export default async function ArticleDetailPage({ params }: PageProps) {
       {/* Cream Fleava Editorial Body */}
       <article className="w-full bg-[#f4f1ec] text-[#141414] px-5 sm:px-10 lg:px-16 py-12 sm:py-24">
         <div className="max-w-[1160px] mx-auto">
-          <div className="w-full aspect-[16/9] max-h-[560px] overflow-hidden bg-[#e2dfd8] mb-14 sm:mb-20">
-            {/* eslint-disable-next-line @next/next/no-img-element */}
-            <img
+          <div className="mb-12 sm:mb-16">
+            <LaptopMockupShowcase
               src={imgSrc}
               alt={news.title}
-              className="w-full h-full object-cover"
+              projectUrl={news.project_url}
             />
           </div>
 

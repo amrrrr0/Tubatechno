@@ -320,11 +320,11 @@ const Pricing: React.FC = () => {
                     {/* Action Row */}
                     <div className="mt-10 pt-6 flex items-center justify-between gap-4">
                       <a
-                        href={`https://wa.me/6281234567890?text=${encodeURIComponent(
+                        href={`mailto:tubatechnoo@gmail.com?subject=${encodeURIComponent(
+                          `Konsultasi Paket ${pkg.name} - TubaTechno`
+                        )}&body=${encodeURIComponent(
                           `Halo TubaTechno, saya tertarik dengan paket ${pkg.name} (${pkg.price}).`
                         )}`}
-                        target="_blank"
-                        rel="noopener noreferrer"
                         data-cursor="Talk"
                         className="inline-flex items-center gap-4 group text-[13.5px] font-medium tracking-[0.02em] text-[#141414]"
                       >
